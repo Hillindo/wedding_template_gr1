@@ -12,7 +12,7 @@ export default function Greeting({data}:any) {
 const [greetings, setGreetings] = useState<any>([]);
     const [nameGuest, setNameGuest] = useState("");
     const [greetingWord, setGreetingWord] = useState("");
-    const [presence, setpresence] = useState("1");
+    const [presence, setpresence] = useState("");
     const [loading, setLoading] = useState(false);
     const [presenceError, setPresenceError] = useState("");
 
@@ -107,7 +107,7 @@ const [greetings, setGreetings] = useState<any>([]);
                                 value={nameGuest} onChange={(e)=> setNameGuest(e.target.value)}>
                                 </textarea>
                         </div>
-                        {/* <div className=" pb-3">
+                        <div className=" pb-3">
                             <div className=" font-saignh text-sm mb-2">Attendance Confirmation*</div>
                             <div className="Frame40 justify-start items-start gap-[22px] inline-flex  font-saignh">
                                 <div className="Frame38 justify-start items-center gap-2 flex ">
@@ -141,7 +141,7 @@ const [greetings, setGreetings] = useState<any>([]);
                             </div>
                             {presenceError && (
             <div className="text-white rounded-lg text-lg bg-red-500 text-center">{presenceError}</div>)}
-                        </div> */}
+                        </div>
                         <div className=" pb-3">
                             <div className=" font-saignh text-sm mb-2">Give prayers and greetings to the bride and groom
                             </div>
@@ -170,9 +170,9 @@ const [greetings, setGreetings] = useState<any>([]);
                     <div className="text-white font-romantic text-base font-semibold">
                         {res.name_guest}
                     </div>
-                    {/* <div className="text-white text-base font-romantic">
+                    <div className="text-white text-base font-romantic">
                         {res.presence == 1 ? "Hadir" : "Tidak Hadir"}
-                    </div> */}
+                    </div>
                     <div className="Line2 w-full border-t border-white"></div>
                 </div>
                 ))

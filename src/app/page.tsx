@@ -96,16 +96,16 @@ useEffect(() => {
 });
 
 const addFontsDynamically = (fonts:any) => {
-  const style = document.createElement('style');
-  fonts.forEach((font:any) => {
-    style.appendChild(
-      document.createTextNode(`
-      @import url(${font?.font_url});
-      `)
-    );
-  });
+  // const style = document.createElement('style');
+  // fonts.forEach((font:any) => {
+  //   style.appendChild(
+  //     document.createTextNode(`
+  //     @import url(${font?.font_url});
+  //     `)
+  //   );
+  // });
 
-  document.head.appendChild(style);
+  // document.head.appendChild(style);
 };
 useEffect(() => {
   if (myCookie) {
