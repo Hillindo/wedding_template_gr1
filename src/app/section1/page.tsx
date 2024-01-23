@@ -93,7 +93,7 @@ transformOrigin: 'center', // Rotate around the center
         <div className="w-full h-auto text-center font-quicksand tracking-[3px] text-[13px] opacity-80 md:text-lg xl:text-[13px] text-black animate-moveDown-1">
             THE WEDDING OF
         </div>
-        <div className="w-full h-auto text-center tracking-[3.7px] text-[42px] font-medium animate-moveDown-1 font-cinzel text-[#474747]"> 
+        <div className="w-full h-auto text-center tracking-[3.7px] text-[210%] font-medium animate-moveDown-1 font-cinzel text-[#474747]"> 
         {nameAliasLeft ? nameAliasLeft : nameLeft ? nameLeft: " "} & {nameAliasRight ? nameAliasRight : nameRight ? nameRight : " "}
         </div>
     </div>
