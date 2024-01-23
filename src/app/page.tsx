@@ -88,8 +88,8 @@ useEffect(() => {
   setMyCookie(domain);
 
   let splitGuest = currentURL.split("?to=")[1];
-  splitGuest = splitGuest?.split("%20")
-    ? splitGuest.replaceAll("%20", " ")
+  splitGuest = splitGuest?.split("-")
+    ? splitGuest.replaceAll("-", " ")
     : splitGuest;
 
   setGuestName(splitGuest);
