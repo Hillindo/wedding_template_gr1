@@ -291,6 +291,7 @@ body {
 /* Handle */
 #kolom-2::-webkit-scrollbar-thumb {
 	background: #051E31;
+	/* background: red; */
 	border-radius: 10px;
   border: 2px solid transparent;
   background-clip: content-box;

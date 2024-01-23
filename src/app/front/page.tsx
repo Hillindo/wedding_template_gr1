@@ -33,7 +33,7 @@ export default function Front({data, guestName, onOpenNextSections}:any) {
           fetchData();
       }, [data]);
 return (
-<section className='relative w-full min-h-screen bg-transparent bg-cover bg-center bg-no-repeat translate' style={{ backgroundImage: 'url(/img/bg-1.jpg)' }}>
+<section className='relative w-full min-h-screen bg-transparent bg-cover bg-center bg-no-repeat translate' style={{ backgroundImage: 'url(/img/bg-9.png)' }}>
 <div className="w-full min-h-screen opacity-50 bg-black top-0 left-0 "></div>
 <div className="absolute w-full h-full bottom-0 z-20 py-28 mt-auto">
                     <div className="w-full h-full flex flex-col justify-center text-white">
