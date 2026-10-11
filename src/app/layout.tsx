@@ -1,8 +1,28 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-require('dotenv').config()
 const inter = Inter({ subsets: ['latin'] })
+
+const title = process.env.OG_TITLE || 'Wedding Invitation'
+const description = process.env.OG_DESCRIPTION || 'You are invited to celebrate our wedding.'
+const openGraphUrl = process.env.OG_URL || undefined
+const openGraphImage = process.env.OG_IMAGE || undefined
+
+export const metadata: Metadata = {
+  title,
+  description,
+  metadataBase: openGraphUrl ? new URL(openGraphUrl) : undefined,
+  openGraph: {
+    title,
+    description,
+    url: openGraphUrl,
+    type: 'website',
+    images: openGraphImage ? [{ url: openGraphImage, width: 720, height: 400 }] : [],
+  },
+  icons: {
+    icon: '/logo/iconpastinikah.svg',
+  },
+}
 
 export default function RootLayout({
   children,
@@ -11,18 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-       <title>{process.env.og_title}</title>      
-      <meta name="description" content={process.env.og_description} />
-      <meta property="og:title" content={process.env.og_title} />
-      <meta property="og:type" content="website" />
-      <meta name="og:description" content={process.env.og_description} />
-      <meta property="og:url" content={process.env.og_url}></meta>
-      <meta property="og:image" content={process.env.og_image} />
-      <meta property="og:image:secure_url" content={process.env.og_image} />
-      <meta property="og:image:height" content="400"></meta>
-      <meta property="og:image:width" content="720"></meta>
       <body className={inter.className}>{children}</body>
-      <link rel="icon" href="/logo/iconpastinikah.svg" />
     </html>
   )
 }

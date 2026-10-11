@@ -1,12 +1,19 @@
 "use client";
 import React from 'react'
 import axios from "next@js/lib/axios";
-import { setCookie, getCookie } from "cookies-next";
+import { resolveTenant } from "next@js/utils/resolveTenant";
 import { useState, useEffect } from "react";
 import Observer from "next@js/app/component/observer/observer-up";
 import Observer2 from "next@js/app/component/observer/observer-moveLeft";
 import Observer3 from "next@js/app/component/observer/observer-moveRight";
 import Observer4 from "next@js/app/component/observer/observer-zoomIn";
+
+const resolveSubDomain = (data: any) => resolveTenant({
+    tenantId: data?.invitationTenant || data?.event?.[0]?.user?.domain || data?.allEvents?.[0]?.user?.domain,
+    host: typeof window === "undefined" ? null : window.location.host,
+    development: process.env.NODE_ENV === "development",
+    developmentTenantId: process.env.NEXT_PUBLIC_TENANT_ID,
+}) || undefined;
 
 export default function Greeting({data}:any) {
 const [greetings, setGreetings] = useState<any>([]);
@@ -15,6 +22,11 @@ const [greetings, setGreetings] = useState<any>([]);
     const [presence, setpresence] = useState("");
     const [loading, setLoading] = useState(false);
     const [presenceError, setPresenceError] = useState("");
+    const [subDomain, setSubDomain] = useState<string | undefined>(() => resolveSubDomain(data));
+
+    useEffect(() => {
+    setSubDomain(resolveSubDomain(data));
+    }, [data]);
 
     const getLastModifiedTimestamp = () => {
     const lastModified = localStorage.getItem("lastModified");
@@ -22,8 +34,9 @@ const [greetings, setGreetings] = useState<any>([]);
     };
 
     const fetchInvitationData = async () => {
+    if (!subDomain) return;
     try {
-    const res = await axios.get(`/api/getmessages/${getCookie("subDomain")}`);
+    const res = await axios.get(`/api/getmessages/${encodeURIComponent(subDomain)}`);
     setGreetings(res.data.greetings);
     const lastModified = res.headers["last-modified"];
     localStorage.setItem("lastModified", lastModified);
@@ -33,8 +46,9 @@ const [greetings, setGreetings] = useState<any>([]);
     };
 
     const checkForUpdates = async () => {
+    if (!subDomain) return;
     try {
-    const res = await axios.head(`/api/invitation/${getCookie("subDomain")}`);
+    const res = await axios.head(`/api/invitation/${encodeURIComponent(subDomain)}`);
     const lastModified = res.headers["last-modified"];
     if (lastModified !== getLastModifiedTimestamp()) {
     fetchInvitationData();
@@ -46,7 +60,7 @@ const [greetings, setGreetings] = useState<any>([]);
 
     useEffect(() => {
     fetchInvitationData();
-    }, []);
+    }, [subDomain]);
 
     useEffect(() => {
     const interval = setInterval(() => {
@@ -67,9 +81,10 @@ const [greetings, setGreetings] = useState<any>([]);
         }, 3000);
         return; // Prevent sending the greeting if presence is not provided
       }
+    if (!subDomain) return;
     setLoading(true);
     try {
-    await axios.post(`/api/sendgreeting/${getCookie('subDomain')}`, {
+    await axios.post(`/api/sendgreeting/${encodeURIComponent(subDomain)}`, {
     name_guest: nameGuest,
     greeting_word: greetingWord,
     presence: presence,

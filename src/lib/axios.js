@@ -1,10 +1,8 @@
 import axiosInstance from "axios";
 
 const axios = axiosInstance.create({
-    // baseURL: "http://localhost:8000",
-    // baseURL: "http://192.168.1.9:8000",
-    // baseURL: "https://nikah.hillindo-digital.com",
-    baseURL: "https://pastinikah.site",
+    // Use the same-origin /api path; Next.js rewrites it to LARAVEL_API_URL.
+    baseURL: "",
 });
 
 export default axios;
