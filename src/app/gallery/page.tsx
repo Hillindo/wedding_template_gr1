@@ -14,16 +14,30 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function Gallery({ data }: any) {
    
     const [preweddingImage, setPreweddingImage] = useState<any>([]);
-    const [preweddingVideo, setPreweddingVideo] = useState<any>([]);
+    const [galleryVideos, setGalleryVideos] = useState<any>([]);
     const [showModal, setShowModal] = useState(false);
     const [selectedImage, setSelectedImage] = useState<any>(null);
+    const [caption5, setCaption5] = useState("");
+    const [defaultCaption5, setDefaultCaption5] = useState("");
 
     
     useEffect(() => {
         const fetchData = async () => {
           try {
-            setPreweddingVideo(data.preweddingVideo);
-                setPreweddingImage(data.preweddingPhoto);
+            // Video galeri dipisahkan dari video cover oleh backend
+            // (preweddingGalleryVideo); jangan pakai video pertama sebagai cover.
+            setGalleryVideos(data?.preweddingGalleryVideo ?? []);
+                setPreweddingImage(data?.preweddingPhoto ?? []);
+                data?.captions?.map((res: any) => {
+                  if (res.category_type == 5) {
+                    setCaption5(res.description);
+                  }
+                });
+                data?.defaultCaption?.map((res: any) => {
+                  if (res.category_type == 5 && res.is_default == 1) {
+                    setDefaultCaption5(res.description);
+                  }
+                });
                
           } catch (error) {
             console.error('Error fetching data:', error);
@@ -44,6 +58,12 @@ export default function Gallery({ data }: any) {
         show: { opacity:1},
     }
 
+    const galleryCaption = caption5 || defaultCaption5;
+    const hasVideo = Array.isArray(galleryVideos) && galleryVideos.length > 0;
+    const hasImage = Array.isArray(preweddingImage) && preweddingImage.length > 0;
+
+    if (!galleryCaption && !hasVideo && !hasImage) return null;
+
     return (
         <div className="w-full h-full relative" id='gallery'>
             <div className='mix-blend-multiply bg-[#051E31] top-0 bg-bottom h-full w-full absolute'
@@ -59,27 +79,33 @@ export default function Gallery({ data }: any) {
                     style={{ fontFamily: `${data?.fontTitle ? data?.fontTitle?.font_title : "Saignh"}` }}>
                 gallery
             </motion.h1>
-            {/* <p className='px-2 text-sm font-quicksand py-10'>
-                caption
-            </p> */}
-                {preweddingVideo && preweddingVideo?.length > 0 ? (
+            {galleryCaption ? (
+                <p className='px-2 text-sm font-quicksand py-10 text-white'>
+                    {galleryCaption}
+                </p>
+            ) : null}
+                {hasVideo ? (
+                    galleryVideos.map((res: any, videoIndex: any) => (
                         <motion.div
+                            key={videoIndex}
                             variants={itemA}
                             className="w-full aspect-video  rounded-xl overflow-hidden mb-8">
 
-                                {preweddingVideo[0]?.url_video != "" ? (
+                                {res?.url_video ? (
                         <iframe className="w-full h-full" src={`${
-                                  preweddingVideo[0]?.url_video}
-                                `} title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ></iframe>
+                                  res.url_video}
+                                `} title="Video galeri" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen ></iframe>
                                 ) : (
                                  <video className='w-full h-full' src={`${
-                                  preweddingVideo[0]?.video_name}`} preload='auto' autoPlay controls></video>
+                                  res.video_name}`} preload='auto' controls></video>
                                 )}
 
                     </motion.div>
 
+                ))
                 ):null}
             <div>
+            {hasImage && (
             <Swiper
         slidesPerView={2} 
         spaceBetween={10}
@@ -113,6 +139,7 @@ export default function Gallery({ data }: any) {
                         ))}
                            
                     </Swiper>
+                    )}
                     <AnimatePresence>
                     {showModal && selectedImage && (
                           <motion.div

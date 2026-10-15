@@ -1,30 +1,56 @@
 "use client";
 
-
 import React, { useEffect, useRef, useState } from "react";
 import { AiFillPlayCircle } from "react-icons/ai";
-import { PiStopCircleFill } from "react-icons/pi";
 import { MdStopCircle } from "react-icons/md";
 
-const BackgroundMusic = ({ src }: any) => {
+const BackgroundMusic = ({ src, isEnabled = true }: any) => {
   const audioRef = useRef<any>(null);
-  const [isPlaying, setIsPlaying] = useState<any>(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.autoplay = true;
-      audioRef.current.loop = true;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.loop = true;
     }
   }, []);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isEnabled) {
+      let cancelled = false;
+      audio
+        .play()
+        .then(() => {
+          if (!cancelled) setIsPlaying(true);
+        })
+        .catch(() => {
+          // Browser dapat menolak autoplay; user tetap bisa memutar manual.
+          if (!cancelled) setIsPlaying(false);
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    audio.pause();
+    setIsPlaying(false);
+  }, [isEnabled, src]);
+
   const handlePlayPause = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
   };
 
@@ -35,6 +61,7 @@ const BackgroundMusic = ({ src }: any) => {
       <button
         className={`${isPlaying ? "animate-spin" : ""}`}
         onClick={handlePlayPause}
+        aria-label={isPlaying ? "Matikan musik undangan" : "Putar musik undangan"}
       >
         {isPlaying ? (
           <div className="text-4xl bg-[#051E31] text-slate-100 rounded-full">

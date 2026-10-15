@@ -6,7 +6,7 @@ export default function InvitationLoadError({ tenant, error, code }: { tenant: s
         <h1 className="mt-3 text-2xl font-semibold">{code === "tenant-not-found" || code === "tenant-missing" ? "Undangan belum ditemukan" : "Undangan belum dapat dimuat"}</h1>
         {tenant && <p className="mt-3 break-all text-sm text-amber-200">Nama undangan yang dicari: <strong>{tenant}</strong></p>}
         <p className="mt-4 text-sm leading-relaxed text-slate-300">{error}</p>
-        <a href="" className="mt-6 inline-block rounded-lg bg-amber-200 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-100">Coba lagi</a>
+        <a href="/" className="mt-6 inline-block rounded-lg bg-amber-200 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-100">Coba lagi</a>
       </section>
     </main>
   );

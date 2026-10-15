@@ -1,0 +1,97 @@
+/* Layout undangan dua panel.
+   Desktop (>=1024px): media pasangan di kiri, kolom undangan ~448px di kanan.
+   Mobile: undangan mengisi lebar layar; panel media disembunyikan. */
+
+.pageShell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #051e31;
+}
+
+.desktopMedia {
+  display: none;
+}
+
+.invitationViewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+  background: #051e31;
+  -webkit-overflow-scrolling: touch;
+}
+
+.invitationContent {
+  min-height: 100%;
+}
+
+.desktopMediaImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.desktopMediaShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(5 30 49 / 70%), transparent 65%),
+    linear-gradient(90deg, rgb(5 30 49 / 35%), transparent 75%);
+}
+
+.desktopMediaCaption {
+  position: absolute;
+  right: 2rem;
+  bottom: 3rem;
+  left: 2rem;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .pageShell {
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .desktopMedia {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #051e31;
+  }
+
+  .invitationViewport {
+    flex: 0 0 min(448px, 100vw);
+    width: min(448px, 100vw);
+    height: 100%;
+    border-left: 1px solid rgb(255 255 255 / 12%);
+    box-shadow: -16px 0 48px rgb(0 0 0 / 30%);
+  }
+
+  /* Kunci scroll kolom saat cover tampil agar cover selalu memenuhi kolom. */
+  .coverIsOpen {
+    overflow-y: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitationViewport {
+    scroll-behavior: auto;
+  }
+}

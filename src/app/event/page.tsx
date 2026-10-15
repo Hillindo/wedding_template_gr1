@@ -59,8 +59,8 @@ export default function Location({data}:any) {
     const getData = async () => {
       try {
         
-        setEvent(data.event);
-        setAllEvent(data.allEvents);
+        setEvent(data?.event);
+        setAllEvent(data?.allEvents);
         setStartEvent(data.timeEvent?.start_event);
         setEndEvent(data.timeEvent?.end_event);
       } catch (error) {
@@ -112,14 +112,15 @@ export default function Location({data}:any) {
         }
     };
     const dateString = res.date;
-    const d = parseDate(dateString);
+    const d = dateString ? parseDate(dateString) : null;
       return (
             <Observer4 key={res.id}>
-        <div className="bg-[#FFFFFF91] p-5 my-5 max-w-xs w-full rounded-3xl text-black" id="date">
+        <div className="bg-[#FFFFFF91] p-5 my-5 max-w-xs w-full rounded-3xl text-black">
                 <div className="p-2 w-full">
                     <div className="mb-5 text-left mt-2 font-semibold text-black tracking-[4px] text-base italic font-timesnr">
                         {res.name}
                     </div>
+                    {d ? (
                     <div className="mb-5 capitalize font-semibold text-left mt-2 text-black text-xl font-garaigit">
                     {d.toLocaleDateString("id-ID", {
               weekday: "long",
@@ -128,14 +129,15 @@ export default function Location({data}:any) {
               day: "numeric",
               })}
                     </div>
+                    ) : null}
                     <div className="mb-5 w-full border-t border-black"/>
                     <div className="w-full mb-5 flex items-center">
                         <i className="fa-solid fa-clock pr-5"></i>
-                        <div className="text-sm"> {`${res.start_event
+                        <div className="text-sm"> {res.start_event && res.end_event ? `${res.start_event
               .substr(0, 5)
               .replace(":", "-")} ~ ${res.end_event
               .substr(0, 5)
-              .replace(":", "-")}`}{" "}
+              .replace(":", "-")}` : ""}{" "}
               {res.time_zone}</div>
                     </div>
                     <div className="mb-5 w-full flex items-center">
@@ -159,9 +161,11 @@ export default function Location({data}:any) {
       )
       });
     //   console.log(data, "data");
-      
+
+    if (!allEvent || allEvent.length === 0) return null;
+
   return (
-    <section className="relative w-full h-full bg-fixed bg-top bg-cover bg-opacity-50" style={{backgroundImage: `url('/img/bg-7.jpg')`}}>
+    <section className="relative w-full h-full bg-fixed bg-top bg-cover bg-opacity-50" id="location" style={{backgroundImage: `url('/img/bg-7.jpg')`}}>
         <div className="bg-white opacity-50 absolute w-full h-full"/>
         <div className="bg-[#9B899A00] p-5 flex flex-wrap justify-center z-20 relative gap-4">
             {events}

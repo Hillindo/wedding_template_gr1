@@ -14,12 +14,12 @@ export default function Section1({data}:any) {
   useEffect(() => {
     const fetchData = async () => {
         try {
-          const nameLeft = data?.brideGroomLeft && (data.brideGroomLeft[0].name_male ? data.brideGroomLeft[0].name_male : data.brideGroomLeft[0].name_female)?.split(" ");
-          const nameRight = data?.brideGroomRight && (data.brideGroomRight[0].name_male ? data.brideGroomRight[0].name_male : data.brideGroomRight[0].name_female)?.split(" ");
+          const nameLeft = data?.brideGroomLeft?.[0] && (data.brideGroomLeft[0].name_male ? data.brideGroomLeft[0].name_male : data.brideGroomLeft[0].name_female)?.split(" ");
+          const nameRight = data?.brideGroomRight?.[0] && (data.brideGroomRight[0].name_male ? data.brideGroomRight[0].name_male : data.brideGroomRight[0].name_female)?.split(" ");
           setNameLeft(nameLeft ? nameLeft[0] : "");
           setNameRight(nameRight ? nameRight[0] : "");
-          setNameAliasLeft(data?.brideGroomLeft[0]?.name_alias);
-          setNameAliasRight(data?.brideGroomRight[0]?.name_alias);
+          setNameAliasLeft(data?.brideGroomLeft?.[0]?.name_alias);
+          setNameAliasRight(data?.brideGroomRight?.[0]?.name_alias);
         setEvent(data.event)
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -94,7 +94,7 @@ transformOrigin: 'center', // Rotate around the center
             THE WEDDING OF
         </div>
         <div className="w-full h-auto text-center tracking-[3.7px] text-[210%] font-medium animate-moveDown-1 font-cinzel text-[#474747]"> 
-        {nameAliasLeft ? nameAliasLeft : nameLeft ? nameLeft: " "} & {nameAliasRight ? nameAliasRight : nameRight ? nameRight : " "}
+        {nameAliasLeft || nameLeft}{(nameAliasLeft || nameLeft) && (nameAliasRight || nameRight) ? " & " : ""}{nameAliasRight || nameRight}
         </div>
     </div>
 </div>

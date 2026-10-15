@@ -23,7 +23,7 @@ export default function BrideGift ({data}:any) {
 
     return (
       <>
-      {brideGift != null ? (
+      {(brideGift?.address || brideGift?.receive_name) ? (
     <Observer4>
    <section className="w-full pt-28 pb-40">
 
@@ -34,6 +34,8 @@ export default function BrideGift ({data}:any) {
             <div className="font-amiri text-2xl text-white mb-5 text-center">
                 Send Gift
             </div>
+            {brideGift?.address ? (
+            <>
             <div className="text-left flex gap-2 text-white font-quicksand text-lg font-semibold mx-5">
                 Alamat
                 <CopyButton text={`${brideGift?.address}`} color={"white"} hovercolor={"[#051E31]"} warn={"Alamat"} />
@@ -41,6 +43,10 @@ export default function BrideGift ({data}:any) {
             <div className="text-left font-quicksand text-base mb-5 mx-5 text-white">    
             {brideGift?.address}			
             </div>
+            </>
+            ) : null}
+            {brideGift?.receive_name ? (
+            <>
             <div className="text-left text-white font-quicksand flex gap-2 text-lg font-semibold mx-5">
                 Nama Penerima
                 <CopyButton text={`${brideGift?.receive_name}`} color={"white"} hovercolor={"[#051E31]"} warn={"Nama Penerima"}/>
@@ -48,6 +54,8 @@ export default function BrideGift ({data}:any) {
             <div className="text-left font-quicksand text-base mb-5 mx-5 text-white">    
             {brideGift?.receive_name}			
             </div>
+            </>
+            ) : null}
         </div>
         </div>
      </div>

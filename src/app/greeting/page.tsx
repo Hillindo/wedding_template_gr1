@@ -4,9 +4,6 @@ import axios from "next@js/lib/axios";
 import { resolveTenant } from "next@js/utils/resolveTenant";
 import { useState, useEffect } from "react";
 import Observer from "next@js/app/component/observer/observer-up";
-import Observer2 from "next@js/app/component/observer/observer-moveLeft";
-import Observer3 from "next@js/app/component/observer/observer-moveRight";
-import Observer4 from "next@js/app/component/observer/observer-zoomIn";
 
 const resolveSubDomain = (data: any) => resolveTenant({
     tenantId: data?.invitationTenant || data?.event?.[0]?.user?.domain || data?.allEvents?.[0]?.user?.domain,
@@ -16,43 +13,25 @@ const resolveSubDomain = (data: any) => resolveTenant({
 }) || undefined;
 
 export default function Greeting({data}:any) {
-const [greetings, setGreetings] = useState<any>([]);
+    // Preview memakai state browser; ucapan tidak dikirim ke backend.
+    const isPreview = Boolean(data?.isPreview);
+    const [greetings, setGreetings] = useState<any>([]);
     const [nameGuest, setNameGuest] = useState("");
     const [greetingWord, setGreetingWord] = useState("");
     const [presence, setpresence] = useState("");
     const [loading, setLoading] = useState(false);
-    const [presenceError, setPresenceError] = useState("");
+    const [formError, setFormError] = useState("");
     const [subDomain, setSubDomain] = useState<string | undefined>(() => resolveSubDomain(data));
 
     useEffect(() => {
     setSubDomain(resolveSubDomain(data));
     }, [data]);
 
-    const getLastModifiedTimestamp = () => {
-    const lastModified = localStorage.getItem("lastModified");
-    return lastModified ? new Date(lastModified) : null;
-    };
-
     const fetchInvitationData = async () => {
-    if (!subDomain) return;
+    if (isPreview || !subDomain) return;
     try {
     const res = await axios.get(`/api/getmessages/${encodeURIComponent(subDomain)}`);
-    setGreetings(res.data.greetings);
-    const lastModified = res.headers["last-modified"];
-    localStorage.setItem("lastModified", lastModified);
-    } catch (error) {
-    console.log(error);
-    }
-    };
-
-    const checkForUpdates = async () => {
-    if (!subDomain) return;
-    try {
-    const res = await axios.head(`/api/invitation/${encodeURIComponent(subDomain)}`);
-    const lastModified = res.headers["last-modified"];
-    if (lastModified !== getLastModifiedTimestamp()) {
-    fetchInvitationData();
-    }
+    setGreetings(res.data.greetings ?? []);
     } catch (error) {
     console.log(error);
     }
@@ -60,46 +39,77 @@ const [greetings, setGreetings] = useState<any>([]);
 
     useEffect(() => {
     fetchInvitationData();
-    }, [subDomain]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [subDomain, isPreview]);
 
+    // Poll pesan setiap 5 detik hanya ketika dokumen terlihat.
     useEffect(() => {
+    if (isPreview || !subDomain) return;
     const interval = setInterval(() => {
-    checkForUpdates();
-    }, 1000);
+        if (document.visibilityState === "visible") {
+        fetchInvitationData();
+        }
+    }, 5000);
 
     return () => {
-    clearInterval(interval);
+        clearInterval(interval);
     };
-    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [subDomain, isPreview]);
+
+    const showFormError = (message: string) => {
+    setFormError(message);
+    window.setTimeout(() => setFormError(""), 3000);
+    };
 
     const sendGreeting = async (e: any) => {
     e.preventDefault();
+    if (!nameGuest?.trim()) {
+        showFormError("Tolong Isi Nama");
+        return;
+    }
+    if (!greetingWord?.trim()) {
+        showFormError("Tolong Isi Ucapan & Doa");
+        return;
+    }
     if (!presence) {
-        setPresenceError("Tolong Isi Daftar Kehadiran");
-        setTimeout(() => {
-          setPresenceError("");
-        }, 3000);
-        return; // Prevent sending the greeting if presence is not provided
-      }
+        showFormError("Tolong Isi Daftar Kehadiran");
+        return;
+    }
+
+    if (isPreview) {
+    setGreetings((prev: any[]) => [
+        { greeting_word: greetingWord, name_guest: nameGuest, presence },
+        ...prev,
+    ]);
+    setNameGuest("");
+    setGreetingWord("");
+    setpresence("");
+    return;
+    }
+
     if (!subDomain) return;
     setLoading(true);
     try {
     await axios.post(`/api/sendgreeting/${encodeURIComponent(subDomain)}`, {
-    name_guest: nameGuest,
-    greeting_word: greetingWord,
-    presence: presence,
+        name_guest: nameGuest,
+        greeting_word: greetingWord,
+        presence: presence,
     });
-    } catch (error) {
-    console.log(error);
-    }
-    // fetchInvitationData();
     setNameGuest("");
     setGreetingWord("");
     setpresence("");
+    // Muat ulang daftar ucapan; backend mengembalikan redirect, bukan record JSON.
+    await fetchInvitationData();
+    } catch (error) {
+    console.log(error);
+    // Input dipertahankan agar tamu tidak mengetik ulang saat gagal.
+    showFormError("Ucapan belum terkirim. Silakan coba lagi.");
+    } finally {
     setLoading(false);
+    }
     };
-    console.log(presence, "pres");
-    
+
     return (
             <section className='px-5 sm:mx-12 lg:px-5' id='greeting'>
                 <Observer>
@@ -120,8 +130,8 @@ const [greetings, setGreetings] = useState<any>([]);
                             <textarea
                                 className="w-full rounded-xl border border-white py-1 px-4 text-xs font-romantic text-black"
                                 value={nameGuest} onChange={(e)=> setNameGuest(e.target.value)}>
-                                </textarea>
-                        </div>
+                            </textarea>
+                    </div>
                         <div className=" pb-3">
                             <div className=" font-saignh text-sm mb-2">Attendance Confirmation*</div>
                             <div className="Frame40 justify-start items-start gap-[22px] inline-flex  font-saignh">
@@ -154,22 +164,23 @@ const [greetings, setGreetings] = useState<any>([]);
                                     </div>
                                 </div>
                             </div>
-                            {presenceError && (
-            <div className="text-white rounded-lg text-lg bg-red-500 text-center">{presenceError}</div>)}
                         </div>
                         <div className=" pb-3">
                             <div className=" font-saignh text-sm mb-2">Give prayers and greetings to the bride and groom
                             </div>
                             <textarea className="w-full rounded-xl border border-white p-5 text-xs font-romantic text-black"
                                 value={greetingWord} onChange={(e)=> setGreetingWord(e.target.value)}>
-                                </textarea>
-                        </div>
+                            </textarea>
+                    </div>
+                    {formError && (
+                        <div className="mb-3 text-white rounded-lg text-lg bg-red-500 text-center">{formError}</div>)}
                         <button
                             className="MobileButton self-stretch h-12 bg-[#183A51] rounded-lg justify-center items-center gap-4 inline-flex w-full"
-                            onClick={sendGreeting}>
+                            onClick={sendGreeting}
+                            disabled={loading}>
                             <div className={`Text text-white text-sm font-normal leading-normal ${loading
                                 && "cursor-not-allowed" }`}>
-                                Submit
+                                {loading ? "Mengirim..." : "Submit"}
                             </div>
                         </button>
                     </div>

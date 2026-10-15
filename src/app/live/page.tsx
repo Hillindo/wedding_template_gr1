@@ -1,12 +1,8 @@
 "use client";
-import { log } from "console";
 import { useEffect, useState } from "react";
-import Observer from "next@js/app/component/observer/observer-up";
-import Observer2 from "next@js/app/component/observer/observer-moveLeft";
-import Observer3 from "next@js/app/component/observer/observer-moveRight";
 import Observer4 from "next@js/app/component/observer/observer-zoomIn";
 
-export default function Live(data:any) {
+export default function Live({data}:any) {
     const [liveStream, setLiveStream] = useState<any>([]);
     const [caption4, setcaption4] = useState("");
     const [defaultcaption4, setdefaultcaption4] = useState("");
@@ -14,20 +10,20 @@ export default function Live(data:any) {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setLiveStream(data?.data?.liveStream);
-                data?.data?.captions?.map((res: any, index: any) => {
+                setLiveStream(data?.liveStream ?? []);
+                data?.captions?.forEach((res: any) => {
                   if (res.category_type == 4) {
                     setcaption4(res.description);
                   }
                 });
-                data?.defaultCaption?.map((res: any) => {
-                  if (res.category_type == 4 && res.is_default == 4) {
+                data?.defaultCaption?.forEach((res: any) => {
+                  if (res.category_type == 4 && res.is_default == 1) {
                     setdefaultcaption4(res.description);
                   } 
                 });
           } catch (error) {
-            console.error('Error fetching data:', error);
-          
+              console.error('Error fetching data:', error);
+            
           }
         };
     
@@ -44,20 +40,27 @@ export default function Live(data:any) {
                     <div className="mb-5 text-center mt-2 text-black text-4xl" style={{ fontFamily: `${data?.fontTitle ? data?.fontTitle?.font_title : "Saignh"}` }}>
                         Live Streaming
                     </div>
+                    {(caption4 || defaultcaption4) ? (
                     <div className="mb-5 w-full flex items-center">
                     <div className="text-base text-center text-black" style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Quicksand"}` }}>
-                    <p>{caption4 ? caption4 : defaultcaption4}</p>
+                    <p>{caption4 || defaultcaption4}</p>
                     </div>
                     </div>
+                    ) : null}
                     <div className="flex gap-4 flex-wrap justify-center">
                     {liveStream?.map((res: any, index: any) => (
-            <button className="MobileButton self-stretch bg-black rounded-sm justify-center items-center gap-4  text-white text-xs py-2 px-5 font-sans" onClick={res.url} key={index}>
+            <a
+                key={index}
+                href={res?.url}
+                target="_blank"
+                rel="noreferrer"
+                className="MobileButton self-stretch bg-black rounded-sm justify-center items-center gap-4 inline-flex text-white text-xs py-2 px-5 font-sans hover:bg-[#051E31]"
+            >
                 <span>
-               Live {res.platform == "Youtube" ? "Youtube" : res.platform === "Instagram"
-                                ? "Instagram" : "Zoom"}
+               Live {res?.platform || "Streaming"}
                <i className="fas fa-arrow-right-long ml-2"></i>
                 </span>
-            </button>
+            </a>
                     ))}
             </div>
                 </div>

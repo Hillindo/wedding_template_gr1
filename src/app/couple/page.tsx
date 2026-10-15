@@ -22,9 +22,9 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
         data?.defaultCaption?.map((res: any) => {
         if (res.category_type == 2 && res.is_default == 1) {
         setdefaultCaption2(res.description);}});
-        const socmedLeft = data?.socmed.filter((res:any) => res.position == 'left')
+        const socmedLeft = (data?.socmed ?? []).filter((res:any) => res.position == 'left')
         setSocmedLeft(socmedLeft ? socmedLeft[0] : [])
-        const socmedRight = data?.socmed.filter((res:any) => res.position == 'right')
+        const socmedRight = (data?.socmed ?? []).filter((res:any) => res.position == 'right')
         setSocmedRight(socmedRight ? socmedRight[0] : [])
 
         } catch (error) {
@@ -38,6 +38,23 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
         'Facebook' ? 'fa-facebook' : 'fa-twitter';
         const rightClassNames = socmedRight?.platform === 'Instagram' ? 'fa-instagram' : socmedRight?.platform ===
         'Facebook' ? 'fa-facebook' : 'fa-twitter';
+        const left = data?.brideGroomLeft?.[0];
+        const right = data?.brideGroomRight?.[0];
+        const coupleCaption = caption2 || defaultCaption2;
+
+        if (!left && !right) return null;
+
+        const leftName = left ? (left.name_male ? left.name_male : left.name_female) : "";
+        const leftImage = left ? (left.image_male ? left.image_male : left.image_female) : "";
+        const leftGender = left ? (left.name_male ? "Putra" : "Putri") : "";
+        const leftFather = left ? (left.father_male ? left.father_male : left.father_female) : "";
+        const leftMother = left ? (left.mother_male ? left.mother_male : left.mother_female) : "";
+        const rightName = right ? (right.name_male ? right.name_male : right.name_female) : "";
+        const rightImage = right ? (right.image_male ? right.image_male : right.image_female) : "";
+        const rightGender = right ? (right.name_male ? "Putra" : "Putri") : "";
+        const rightFather = right ? (right.father_male ? right.father_male : right.father_female) : "";
+        const rightMother = right ? (right.mother_male ? right.mother_male : right.mother_female) : "";
+
         return (
         <>
             <div className=" h-fit bg-cover text-white bg-center py-8 px-5" id="couple"
@@ -48,36 +65,45 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
                             Pengantin
                         </h1>
                     </Observer3>
+                    {coupleCaption ? (
                     <div className="text-center text-xl mb-5 text-black w-full" style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Redressed"}` }}>
                         <div className=" mx-5">
                             <Observer>
                                 <p>
-                                    {caption2 ? caption2 : defaultCaption2}
+                                    {coupleCaption}
                                 </p>
                             </Observer>
                         </div>
                     </div>
+                    ) : null}
+                    {left ? (
+                    <>
+                    {leftImage ? (
                     <Observer4>
                         <div className=" mb-5 w-full relative flex justify-center">
-                            <img src={`${data?.brideGroomLeft ? (data.brideGroomLeft[0].image_male ?
-                                data.brideGroomLeft[0].image_male : data.brideGroomLeft[0].image_female) : '' }`}
+                            <img src={`${leftImage}`}
                                 className="border-solid border-2 border-white rounded-[1000px] w-[70%] sm:w-1/2 md:w-1/2 lg:w-[70%] bg-white h-[300px] min-[400px]:h-[400px] sm:h-[400px] md:h-[500px] lg:h-[400px] object-cover"
                                 alt="" />
                         </div>
                     </Observer4>
+                    ) : null}
                     <Observer4>
                         <div className="mb-5 w-full ">
                             <div className="flex items-center justify-center flex-col flex-nowrap w-full">
+                                {leftName ? (
                                 <h3 className=" text-black mb-1 text-center text-3xl font-bloverly">
-                                    {data?.brideGroomLeft ? (data.brideGroomLeft[0].name_male ?
-                                    data.brideGroomLeft[0].name_male : data.brideGroomLeft[0].name_female) : ''}
+                                    {leftName}
                                 </h3>
+                                ) : null}
+                                {(leftFather || leftMother) ? (
                                 <div className=" text-black font-redressed text-center text-lg">
-                                    {data?.brideGroomLeft ? (data.brideGroomLeft[0].name_male ? "Putra" : "Putri") : ''} dari Bapak {data?.brideGroomLeft ? (data.brideGroomLeft[0].father_male ?
-                                    data.brideGroomLeft[0].father_male : data.brideGroomLeft[0].father_female) : ''}
-                                    <br /> dan Ibu {data?.brideGroomLeft ? (data.brideGroomLeft[0].mother_male ?
-                                    data.brideGroomLeft[0].mother_male : data.brideGroomLeft[0].mother_female) : ''}
+                                    {leftGender}{(leftFather || leftMother) ? " dari " : ""}
+                                    {leftFather ? `Bapak ${leftFather}` : ""}
+                                    {leftFather && leftMother ? <br /> : " "}
+                                    {leftMother ? `${leftFather ? "dan " : ""}Ibu ${leftMother}` : ""}
                                 </div>
+                                ) : null}
+                                {(socmedLeft?.url || socmedLeft?.username) ? (
                                 <div className="my-6 ">
                                     <a href={socmedLeft?.url}
                                         className=" bg-transparent hover:bg-white rounded-full p-4 text-black"
@@ -89,31 +115,40 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
                                         </span>
                                     </a>
                                 </div>
+                                ) : null}
                             </div>
                         </div>
                     </Observer4>
+                    </>
+                    ) : null}
+                    {right ? (
+                    <>
+                    {rightImage ? (
                     <Observer4>
                         <div className=" mb-5 w-full relative flex justify-center">
-                            <img src={`${data?.brideGroomRight ? (data.brideGroomRight[0].image_male ?
-                                data.brideGroomRight[0].image_male : data.brideGroomRight[0].image_female) : '' }`}
+                            <img src={`${rightImage}`}
                                 className="border-solid border-2 bg-white border-white rounded-[1000px] w-[70%] sm:w-1/2 md:w-1/2 lg:w-[70%] h-[300px] min-[400px]:h-[400px] sm:h-[400px] md:h-[500px] lg:h-[400px] object-cover"
                                 alt="" />
                         </div>
                     </Observer4>
+                    ) : null}
                     <Observer4>
                         <div className="mb-5 w-full ">
                             <div className="flex items-center justify-center flex-col flex-nowrap w-full">
+                                {rightName ? (
                                 <h3 className=" mb-1 text-center text-3xl text-black font-bloverly">
-                                    {data?.brideGroomRight ? (data.brideGroomRight[0].name_male ?
-                                    data.brideGroomRight[0].name_male : data.brideGroomRight[0].name_female) : ''}
+                                    {rightName}
                                 </h3>
+                                ) : null}
+                                {(rightFather || rightMother) ? (
                                 <div className="text-center font-redressed text-black text-lg">
-                                    {data?.brideGroomRight ? (data.brideGroomRight[0].name_male ? "Putra" : "Putri") :
-                                    ''} dari Bapak {data?.brideGroomRight ? (data.brideGroomRight[0].father_male ?
-                                    data.brideGroomRight[0].father_male : data.brideGroomRight[0].father_female) : ''}
-                                    <br /> dan Ibu {data?.brideGroomRight ? (data.brideGroomRight[0].mother_male ?
-                                    data.brideGroomRight[0].mother_male : data.brideGroomRight[0].mother_female) : ''}
+                                    {rightGender}{(rightFather || rightMother) ? " dari " : ""}
+                                    {rightFather ? `Bapak ${rightFather}` : ""}
+                                    {rightFather && rightMother ? <br /> : " "}
+                                    {rightMother ? `${rightFather ? "dan " : ""}Ibu ${rightMother}` : ""}
                                 </div>
+                                ) : null}
+                                {(socmedRight?.url || socmedRight?.username) ? (
                                 <div className="my-6 ">
                                     <a href={socmedRight?.url}
                                         className=" bg-transparent hover:bg-white p-4 rounded-full text-black"
@@ -125,9 +160,12 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
                                         </span>
                                     </a>
                                 </div>
+                                ) : null}
                             </div>
                         </div>
                     </Observer4>
+                    </>
+                    ) : null}
                 </div>
             </div>
         </>

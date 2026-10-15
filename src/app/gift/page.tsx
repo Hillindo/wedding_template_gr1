@@ -108,8 +108,13 @@ export default function Gift ({data}:any) {
                 </div>
                 <div className=''>
                     <div className='flex flex-wrap'>
+      {bank?.filter((row:any) => row?.bank?.category == "konvensional").length > 0 && (
+        <div className='w-full text-center text-white font-semibold text-lg mt-5'>
+          Konvensional
+        </div>
+      )}
       {bank?.length > 0 && ( 
-                    bank.filter((row:any) => row.bank.category == "konvensional").map((res:any, index: any) => ( 
+                    bank.filter((row:any) => row?.bank?.category == "konvensional").map((res:any, index: any) => ( 
                         <div
                           className=' mt-10 container max-w-md lg:max-w-md xl:max-w-lg flex justify-center relative z-50 text-white'
                           key={index}>
@@ -123,26 +128,29 @@ export default function Gift ({data}:any) {
                                 <img src="/img/bank3.png" alt="" className="w-[20%]" rel="preload" />
                               </div>
                               <div>
+                              {res?.rekening ? (
                               <div className=" flex flex-wrap items-end gap-2 mb-3">
                                 <div className="text-white  break-all tracking-[2px]">
-                                  {res?.rekening ? res.rekening : "req"}
+                                  {res.rekening}
                                 </div>
                                 <div className="">
-                                  <CopyButton text={`${res?.rekening ?
-                                    res.rekening : "12345678" }`} color={"black"} hovercolor={"white"} warn={"Rekening"}/>
+                                  <CopyButton text={`${res.rekening}`} color={"black"} hovercolor={"white"} warn={"Rekening"}/>
                                 </div>
                               </div>
+                              ) : null}
+                              {res?.owner_name ? (
                               <div className="flex">
                               <div className="w-3/4">
                               <p className="capitalize text-sm ">
                                 atas nama
                               </p>
                               <div className=" break-words text-lg">
-                                <strong> {res?.owner_name ? res.owner_name : " "}</strong>
+                                <strong> {res.owner_name}</strong>
                               </div>
                               </div>
                               <img src="/logo/iconpastinikah.svg" alt="" className="w-[30%] ml-auto" />
                               </div>
+                              ) : null}
                                 
                               </div>
 
@@ -154,7 +162,7 @@ export default function Gift ({data}:any) {
       )} 
  
       {bank?.length > 0 && ( 
-                    bank.filter((row:any) => row.bank.category == "digital").map((res:any , index: any) => ( 
+                    bank.filter((row:any) => row?.bank?.category == "digital").map((res:any , index: any) => ( 
                       <div
                       className=' mt-10 container max-w-md lg:max-w-md xl:max-w-lg flex justify-center relative z-50 text-white'
                       key={index}>
@@ -168,31 +176,35 @@ export default function Gift ({data}:any) {
                                 <img src="/img/bank3.png" alt="" className="w-[20%]" rel="preload" />
                           </div>
                           <div>
+                          {res?.rekening ? (
                           <div className=" flex flex-wrap items-end gap-2 mb-2">
                             <div className="text-white  break-all tracking-[2px]">
-                             {res?.rekening ? res.rekening : "req"}
+                             {res.rekening}
                             </div>
                             <div className="">
-                            <CopyButton text={`${res?.rekening ? res.rekening : "12345678" }`} color={"black"} hovercolor={"white"} warn={"Rekening"}/>
+                            <CopyButton text={`${res.rekening}`} color={"black"} hovercolor={"white"} warn={"Rekening"}/>
                                 </div>
                                 
                               </div>
+                              ) : null}
                               <button onClick={() => showModal(res)}
 
                                 className="bg-blue-400 rounded-full py-1 px-4 text-sm mb-2">
                                 Show Qr Code
                               </button>
+                              {res?.owner_name ? (
                               <div className="flex">
                               <div className="w-3/4">
                               <p className="capitalize text-sm ">
                                 atas nama
                               </p>
                               <div className=" break-words text-lg">
-                                <strong> {res?.owner_name ? res.owner_name : " "}</strong>
+                                <strong> {res.owner_name}</strong>
                               </div>
                               </div>
                               <img src="/logo/iconpastinikah.svg" alt="" className="w-[30%] ml-auto" rel="preload" />
                               </div>
+                              ) : null}
                             
                           </div>
 
@@ -218,7 +230,6 @@ export default function Gift ({data}:any) {
           <img src={contentModal?.qr_path} className="object-cover py-5 sm:max-w-xs " alt="" loading='lazy' />
         </Modal>
       </div>
-      {/* konvensional */}
                    
                 </div>
             </div>

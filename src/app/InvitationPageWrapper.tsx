@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Front from "./front/page";
 import Section1 from "./section1/page";
 import Section2 from "./section2/page";
@@ -18,30 +18,34 @@ import Footer from "./footer/page";
 import LoadingScreen from "./component/loading/page";
 import BackgroundMusic from "./component/music/page";
 import Navbar from "./component/navbar/page";
+import styles from "./InvitationPageWrapper.module.css";
 
 interface InvitationPageWrapperProps {
   data?: any;
   guestName?: string | null;
 }
 
+const resolveMusicSource = (data: any): string => {
+  const source = data?.music?.path_music ?? data?.music?.embed_link ?? "";
+  return typeof source === "string" ? source : "";
+};
+
+const getFrontImage = (data: any): string =>
+  data?.frontPage?.front_page ||
+  data?.backgroundImage?.background_image ||
+  "/img/bg-9.png";
+
 export default function InvitationPageWrapper({
   data,
   guestName,
 }: InvitationPageWrapperProps) {
-  const [showSection1Modal, setShowSection1Modal] = useState(true);
   const [localGuestName, setLocalGuestName] = useState(guestName || "");
   const [isItemNotPaid, setIsItemNotPaid] = useState(false);
   const [music, setMusic] = useState("");
   const [section1Visible, setSection1Visible] = useState(true);
-  const [imageLoaded, setImageLoaded] = useState("flex");
+  const [musicEnabled, setMusicEnabled] = useState(false);
   const [allImagesLoaded, setAllImagesLoaded] = useState(false);
-
-  const handleOpenNextSections = () => {
-    setSection1Visible(false);
-    setTimeout(() => {
-      setImageLoaded("hidden");
-    }, 2000);
-  };
+  const viewportRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const queryGuestName = new URLSearchParams(window.location.search).get("to");
@@ -51,7 +55,7 @@ export default function InvitationPageWrapper({
 
   useEffect(() => {
     if (data) {
-      setMusic(data?.music?.path_music ?? data?.music?.embed_link ?? "");
+      setMusic(resolveMusicSource(data));
       setIsItemNotPaid(
         Array.isArray(data?.isItemNotPaid) && data.isItemNotPaid.length > 0,
       );
@@ -59,32 +63,65 @@ export default function InvitationPageWrapper({
   }, [data]);
 
   useEffect(() => {
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      setAllImagesLoaded(true);
+    };
+
     const images = Array.from(document.images);
     const unloadedImages = images.filter((img) => !img.complete);
+    const pending: Promise<unknown>[] = unloadedImages.map((img) => {
+      return new Promise((resolve) => {
+        img.onload = img.onerror = resolve;
+      });
+    });
 
-    if (unloadedImages.length > 0) {
-      Promise.all(
-        unloadedImages.map((img) => {
-          return new Promise((resolve) => {
-            img.onload = img.onerror = resolve;
-          });
+    // Foto cover dimuat sebagai background CSS; ikuti pula dalam penantian.
+    const coverUrl = getFrontImage(data);
+    if (coverUrl) {
+      pending.push(
+        new Promise((resolve) => {
+          const cover = new window.Image();
+          cover.onload = cover.onerror = resolve;
+          cover.src = coverUrl;
         }),
-      ).then(() => {
-        // After all images are loaded, set a 2-second timeout
-        setTimeout(() => {
-          setAllImagesLoaded(true); // This will hide the loading screen
-        }, 2000);
+      );
+    }
+
+    if (pending.length > 0) {
+      Promise.all(pending).then(() => {
+        window.setTimeout(reveal, 2000);
       });
     } else {
-      // If there are no unloaded images, set the timeout immediately
-      setTimeout(() => {
-        setAllImagesLoaded(true);
-      }, 2000);
+      window.setTimeout(reveal, 2000);
     }
+
+    // Watchdog: jangan biarkan tamu menunggu selamanya bila ada media gagal.
+    const watchdog = window.setTimeout(reveal, 12000);
+    return () => window.clearTimeout(watchdog);
   }, [data]);
 
+  // Musik hanya mulai dari interaksi pengguna membuka undangan,
+  // bukan autoplay saat komponen dipasang.
+  const handleOpenNextSections = () => {
+    setMusicEnabled(true);
+    setSection1Visible(false);
+  };
+
+  const bride = data?.brideGroomLeft?.[0] || {};
+  const groom = data?.brideGroomRight?.[0] || {};
+  const coupleNames = [
+    bride.name_alias || bride.name_female || bride.name_male,
+    groom.name_alias || groom.name_male || groom.name_female,
+  ]
+    .filter(Boolean)
+    .join(" & ");
+  const frontImage = getFrontImage(data);
+
   return (
-    <div>
+    <div className={styles.pageShell}>
       {!allImagesLoaded ? (
         <LoadingScreen />
       ) : (
@@ -95,7 +132,28 @@ export default function InvitationPageWrapper({
               Silahkan Lakukan Pembayaran
             </div>
           )}
-          <div className="mx-auto lg:max-w-md overflow-hidden relative scroll-smooth">
+
+          <aside className={styles.desktopMedia} aria-label="Foto pasangan">
+            <img
+              src={frontImage}
+              alt={coupleNames ? `Foto ${coupleNames}` : "Foto pasangan pengantin"}
+              className={styles.desktopMediaImage}
+            />
+            <div className={styles.desktopMediaShade}></div>
+            <div className={styles.desktopMediaCaption}>
+              <p className="text-xs uppercase tracking-[0.35em] text-white/75 font-quicksand">
+                Undangan Pernikahan
+              </p>
+              <p className="mt-4 font-cinzel tracking-[3.7px] text-3xl text-white drop-shadow-lg">
+                {coupleNames || "Hari Bahagia Kami"}
+              </p>
+            </div>
+          </aside>
+
+          <main
+            ref={viewportRef}
+            className={`${styles.invitationViewport} ${section1Visible ? styles.coverIsOpen : ""}`}
+          >
             {section1Visible ? (
               <Front
                 data={data}
@@ -103,7 +161,7 @@ export default function InvitationPageWrapper({
                 onOpenNextSections={handleOpenNextSections}
               />
             ) : (
-              <>
+              <div className={styles.invitationContent}>
                 <Section1 data={data} />
                 <Section2 data={data} />
                 <Couple data={data} />
@@ -128,12 +186,14 @@ export default function InvitationPageWrapper({
                   <Live data={data} />
                   <End data={data} />
                 </section>
-                <Footer />
+                <Footer invitationBaseUrl={data?.invitationBaseUrl} />
                 <Navbar />
-                <BackgroundMusic src={music ? music : "/testMusic.mp3"} />
-              </>
+                {music ? (
+                  <BackgroundMusic src={music} isEnabled={musicEnabled} />
+                ) : null}
+              </div>
             )}
-          </div>
+          </main>
         </>
       )}
     </div>

@@ -24,9 +24,8 @@ const CopyButton = ({ text, warn, color, hovercolor }: any) => {
         onClick={handleCopy}
         className={`bg-${color} hover:bg-${hovercolor} text-${hovercolor} hover:text-${color} active:bg-green-400 font-normal py-1 px-1 md:py-2 md:px-4 rounded fa fa-copy`}
       >
-        {isCopied}
       </button>
-      {/* {isCopied && <p className="text-green-500">Copied to clipboard!</p>} */}
+      {isCopied && <p className="text-green-500">Copied to clipboard!</p>}
     </div>
   );
 };

@@ -40,17 +40,26 @@ const [story, setStory] = useState<any>([]);
                         {story?.length > 0 &&
                         story.map((res: any, index: any) => (
                         <div className="mb-8" key={index}>
+                            {res?.images ? (
                             <div className="w-56 h-40  rounded-lg mx-auto mb-2 overflow-hidden">
                                 <Observer4>
                                     <img src={res?.images } alt="" className="object-cover w-full h-full object-top" />
                                 </Observer4>
 
                             </div>
+                            ) : null}
                             <Observer4>
                                 <h1 className="font-bold capitalize mb-2">
                                     {res?.name }
                                 </h1>
                             </Observer4>
+                            {res?.date ? (
+                            <Observer4>
+                                <div className="text-xs italic opacity-75 mb-2">
+                                    {res?.date}
+                                </div>
+                            </Observer4>
+                            ) : null}
                             <Observer4>
                                 <p className="text-sm">
                                     {res?.caption}

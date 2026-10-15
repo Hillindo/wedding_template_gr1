@@ -54,15 +54,22 @@ export default function CountdownDate({data}:any) {
     useEffect(() => {
       const getData = async () => {
         try {
-          setEvent(data.event);
+          setEvent(data?.event);
         } catch (error) {
           console.log(error);
         }
       };
       getData();
     }, [data]); 
+
+  const eventData = event?.[0];
+  const mapUrl = eventData?.url;
+  const mapLink = eventData?.description != null ? eventData?.description : eventData?.url;
+
+  if (!eventData) return null;
+
   return (
-    <section className='py-[10%] bg-[#051E31] w-full relative' id="location">
+    <section className='py-[10%] bg-[#051E31] w-full relative' id="date">
         <div className='m-2 p-3 w-full flex flex-wrap'>
                 <div className="absolute top-0 left-[-70px] ml-auto h-auto w-4/5 sm:w-1/2 lg:w-4/5">
             <Observer3>
@@ -76,18 +83,22 @@ export default function CountdownDate({data}:any) {
                 </div>
             <div className='mt-8 z-[1] w-full flex flex-wrap sm:flex-nowrap lg:flex-wrap mx-auto justify-center '>
                 <Observer>
+                {mapUrl ? (
                 <div className='w-full flex justify-center'>
                     <div className='p-3 flex justify-center bg-white rounded-3xl w-[250px] sm:w-[350px] md:w-[400px] lg:w-[300px] h-[250px] sm:h-[350px] md:h-[400px] lg:h-[300px]'>
-                    <iframe src={`${event?.length > 0 ? event[0]?.url : ""}`} loading="lazy" className="rounded-3xl w-full h-full"></iframe>
+                    <iframe src={`${mapUrl}`} loading="lazy" className="rounded-3xl w-full h-full"></iframe>
                     </div>
                 </div>
+                ) : null}
+                {mapLink ? (
                 <div className="w-full flex justify-center">
-                <a target='blank' href={`${event?.length > 0 && event[0]?.description != null ? event[0]?.description : event[0]?.url}`} className='px-4 py-1 rounded-2xl bg-blue-500 hover:bg-blue-800 text-white my-3'>
+                <a target='blank' href={`${mapLink}`} className='px-4 py-1 rounded-2xl bg-blue-500 hover:bg-blue-800 text-white my-3'>
                         <button>
                             Klik Map Disini
                         </button>
                 </a>
                 </div>
+                ) : null}
                 </Observer>
                 <div className='w-full flex flex-nowrap flex-col items-center justify-center text-white mx-5 mt-5'>
                     <Observer>
