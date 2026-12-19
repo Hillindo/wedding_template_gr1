@@ -6,7 +6,7 @@ export default function Footer ({ invitationBaseUrl }: any) {
         <div className='flex items-center justify-center text-xs pt-4 lg:text-sm'>
           <span className='text-center'>
           <a href={brandUrl} target='_blank' rel="noreferrer" className='pt-5 pb-5 flex justify-center'>
-          <img src="/logo/iconpastinikah2.svg" className=' w-1/3' alt="TamuNelo" loading="lazy"/>
+          <img src="/logo/tamunelo.svg" className=' w-1/3' alt="TamuNelo" loading="lazy"/>
           </a>
           ©CopyRight
           </span>

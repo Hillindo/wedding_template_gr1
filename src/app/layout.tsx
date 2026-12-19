@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     images: openGraphImage ? [{ url: openGraphImage, width: 720, height: 400 }] : [],
   },
   icons: {
-    icon: '/logo/iconpastinikah.svg',
+    icon: '/logo/tamunelo.svg',
   },
 }
 

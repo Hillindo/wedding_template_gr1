@@ -1,0 +1,1379 @@
+/* Font Cormorant Garamond (diekstrak dari Parallax_test2, dilayani lokal) */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CormorantGaramond-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CormorantGaramond-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CormorantGaramond-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CormorantGaramond-500italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+.parallaxInvite {
+  color-scheme: light;
+  --ink: #34443b;
+  --paper: #f6f0e1;
+  --u: 1px;
+  --ease-soft: cubic-bezier(.2, .75, .2, 1);
+}
+.parallaxInvite, .parallaxInvite * {
+  box-sizing: border-box;
+}
+.parallaxInvite img {
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.parallaxInvite button {
+  font: inherit;
+}
+.parallaxInvite .page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #32443a 0%, #1d2a24 46%, #111915 100%);
+}
+.parallaxInvite .page-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .65;
+}
+.parallaxInvite .page-bg__glow--one {
+  top: -18%;
+  left: 8%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(circle, rgba(124, 154, 132, .55), transparent 68%);
+}
+.parallaxInvite .page-bg__glow--two {
+  right: 2%;
+  bottom: -22%;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle, rgba(167, 112, 112, .38), transparent 66%);
+}
+.parallaxInvite .page-bg__blur {
+  position: absolute;
+  height: auto;
+  opacity: .26;
+  filter: blur(34px) saturate(.72) brightness(.82);
+}
+.parallaxInvite .page-bg__blur--left {
+  top: -16%;
+  left: -14%;
+  width: 58vw;
+  transform: rotate(-8deg);
+  opacity: .16;
+}
+.parallaxInvite .page-bg__blur--right {
+  right: -18%;
+  bottom: -6%;
+  width: 68vw;
+  transform: rotate(-10deg);
+  opacity: .16;
+}
+.parallaxInvite .page-bg__blur--photo {
+  top: -8%;
+  left: -8%;
+  width: 116%;
+  height: 116%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  opacity: .38;
+  filter: blur(46px) saturate(.9) brightness(.58);
+}
+.parallaxInvite .viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.parallaxInvite .stage {
+  position: relative;
+  flex: none;
+  width: 478px;
+  height: 850px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #d6d2ca;
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, .55),
+    0 0 0 1px rgba(255, 248, 232, .12);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.parallaxInvite .world {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.parallaxInvite .layer {
+  position: absolute;
+  will-change: transform;
+}
+.parallaxInvite .sky {
+  inset: calc(-50 * var(--u));
+  background:
+    radial-gradient(ellipse 80% 46% at 54% 36%, rgba(255, 252, 243, .95) 0%, rgba(244, 244, 236, .6) 42%, rgba(233, 236, 229, 0) 76%),
+    linear-gradient(180deg, #aebfbe 0%, #c8d3cf 17%, #e1e5df 34%, #f2f1ea 49%, #e7e3d8 64%, #c5c6b8 79%, #93a08f 100%);
+}
+.parallaxInvite .sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 18% at 28% 22%, rgba(255, 255, 255, .35), transparent 70%),
+    radial-gradient(ellipse 52% 20% at 74% 30%, rgba(255, 255, 255, .3), transparent 72%);
+}
+.parallaxInvite .sun-glow {
+  left: calc(126 * var(--u));
+  top: calc(150 * var(--u));
+  width: calc(270 * var(--u));
+  height: calc(270 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 238, .92) 0%, rgba(255, 244, 215, .42) 38%, rgba(255, 240, 205, 0) 70%);
+  filter: blur(calc(2 * var(--u)));
+  mix-blend-mode: screen;
+}
+.parallaxInvite .cloud {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 253, .8) 0%, rgba(248, 248, 242, .45) 42%, rgba(244, 245, 240, 0) 74%);
+  filter: blur(calc(10 * var(--u)));
+  mix-blend-mode: screen;
+}
+.parallaxInvite .cloud--one {
+  left: calc(228 * var(--u));
+  top: calc(150 * var(--u));
+  width: calc(250 * var(--u));
+  height: calc(78 * var(--u));
+  opacity: .8;
+}
+.parallaxInvite .cloud--two {
+  left: calc(-30 * var(--u));
+  top: calc(228 * var(--u));
+  width: calc(230 * var(--u));
+  height: calc(64 * var(--u));
+  opacity: .6;
+}
+.parallaxInvite .mountain {
+  pointer-events: none;
+}
+.parallaxInvite .mountain--far {
+  left: calc(-30 * var(--u));
+  top: calc(292 * var(--u));
+  width: calc(548 * var(--u));
+  height: calc(300 * var(--u));
+  background:
+    linear-gradient(180deg, #b3c2c4 0%, #c8d2cf 46%, #e2e4dc 86%, rgba(228, 231, 223, 0) 100%);
+  clip-path: polygon(0 74%, 7% 64%, 14% 69%, 23% 52%, 31% 62%, 39% 45%, 47% 58%, 55% 39%, 63% 51%, 71% 43%, 79% 57%, 88% 48%, 100% 62%, 100% 100%, 0 100%);
+  opacity: .62;
+  filter: blur(calc(.8 * var(--u)));
+}
+.parallaxInvite .mountain--main {
+  left: calc(104 * var(--u));
+  top: calc(284 * var(--u));
+  width: calc(430 * var(--u));
+  height: calc(326 * var(--u));
+  background:
+    linear-gradient(118deg, #8399a0 0%, #9fb1b4 24%, #bfcac8 48%, #dfe3dd 76%, rgba(232, 234, 227, 0) 100%);
+  clip-path: polygon(0 91%, 8% 80%, 15% 84%, 25% 68%, 33% 75%, 42% 54%, 50% 58%, 56% 35%, 62% 13%, 66% 25%, 71% 18%, 76% 33%, 82% 42%, 88% 60%, 95% 69%, 100% 84%, 100% 100%, 0 100%);
+  opacity: .9;
+  filter: blur(calc(.35 * var(--u))) drop-shadow(0 calc(-4 * var(--u)) calc(14 * var(--u)) rgba(255, 255, 250, .28));
+}
+.parallaxInvite .mountain--main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 252, 244, .55) 0%, rgba(255, 252, 244, .12) 30%, rgba(255, 252, 244, 0) 55%);
+  clip-path: polygon(50% 58%, 56% 35%, 62% 13%, 66% 25%, 64% 46%, 69% 58%, 66% 78%, 58% 72%, 55% 84%);
+  mix-blend-mode: soft-light;
+}
+.parallaxInvite .mountain--near {
+  left: calc(-44 * var(--u));
+  top: calc(398 * var(--u));
+  width: calc(570 * var(--u));
+  height: calc(230 * var(--u));
+  background: linear-gradient(180deg, #8fa39a 0%, #728a7e 48%, #61786c 100%);
+  clip-path: polygon(0 48%, 8% 36%, 17% 43%, 27% 28%, 36% 39%, 45% 32%, 54% 45%, 63% 35%, 72% 48%, 82% 38%, 91% 48%, 100% 40%, 100% 100%, 0 100%);
+  opacity: .76;
+  filter: blur(calc(.9 * var(--u)));
+}
+.parallaxInvite .mist {
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(244, 245, 238, .96) 0%, rgba(240, 242, 235, .62) 38%, rgba(238, 240, 233, 0) 73%);
+  filter: blur(calc(8 * var(--u)));
+}
+.parallaxInvite .mist--one {
+  left: calc(-110 * var(--u));
+  top: calc(410 * var(--u));
+  width: calc(690 * var(--u));
+  height: calc(130 * var(--u));
+  opacity: .82;
+}
+.parallaxInvite .mist--two {
+  left: calc(70 * var(--u));
+  top: calc(360 * var(--u));
+  width: calc(500 * var(--u));
+  height: calc(96 * var(--u));
+  opacity: .5;
+}
+.parallaxInvite .mist--low {
+  left: calc(-90 * var(--u));
+  top: calc(486 * var(--u));
+  width: calc(660 * var(--u));
+  height: calc(190 * var(--u));
+  opacity: .62;
+  z-index: 6;
+}
+.parallaxInvite .meadow {
+  left: calc(-40 * var(--u));
+  top: calc(548 * var(--u));
+  width: calc(560 * var(--u));
+  height: calc(310 * var(--u));
+  background:
+    radial-gradient(ellipse 62% 34% at 50% 8%, rgba(196, 205, 186, .5), transparent 70%),
+    linear-gradient(180deg, rgba(139, 158, 142, 0) 0%, #90a492 16%, #809784 40%, #637b6c 72%, #4c6357 100%);
+}
+.parallaxInvite .meadow::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 16%;
+  height: 34%;
+  background:
+    radial-gradient(ellipse 30% 80% at 14% 30%, rgba(103, 130, 110, .8), transparent 70%),
+    radial-gradient(ellipse 26% 85% at 86% 34%, rgba(96, 124, 105, .8), transparent 70%),
+    radial-gradient(ellipse 22% 70% at 46% 66%, rgba(116, 140, 119, .55), transparent 72%);
+  filter: blur(calc(3 * var(--u)));
+}
+.parallaxInvite .garden-path {
+  left: calc(171 * var(--u));
+  top: calc(518 * var(--u));
+  width: calc(138 * var(--u));
+  height: calc(342 * var(--u));
+  background:
+    repeating-linear-gradient(180deg, rgba(84, 82, 70, .28) 0, rgba(84, 82, 70, .28) calc(1.4 * var(--u)), transparent calc(1.4 * var(--u)), transparent calc(23 * var(--u))),
+    linear-gradient(90deg, rgba(82, 87, 74, .36) 0%, rgba(82, 87, 74, 0) 16%, rgba(255, 251, 238, .2) 50%, rgba(82, 87, 74, 0) 84%, rgba(82, 87, 74, .36) 100%),
+    linear-gradient(180deg, #d7d4c8 0%, #c4c1b2 28%, #adad9d 58%, #929b89 100%);
+  clip-path: polygon(41% 0, 59% 0, 68% 13%, 76% 28%, 82% 48%, 92% 76%, 100% 100%, 0 100%, 8% 76%, 18% 48%, 24% 28%, 32% 13%);
+  opacity: .9;
+  z-index: 2;
+}
+.parallaxInvite .garden-path::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(101deg, transparent 0, transparent calc(15 * var(--u)), rgba(83, 102, 84, .46) calc(15 * var(--u)), rgba(83, 102, 84, .46) calc(25 * var(--u))),
+    repeating-linear-gradient(79deg, transparent 0, transparent calc(25 * var(--u)), rgba(83, 102, 84, .34) calc(25 * var(--u)), rgba(83, 102, 84, .34) calc(35 * var(--u)));
+  clip-path: polygon(0 55%, 16% 55%, 16% 100%, 0 100%);
+  opacity: .75;
+}
+.parallaxInvite .garden-path::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34%;
+  height: 100%;
+  background: repeating-linear-gradient(79deg, transparent 0, transparent calc(25 * var(--u)), rgba(83, 102, 84, .34) calc(25 * var(--u)), rgba(83, 102, 84, .34) calc(35 * var(--u)));
+  clip-path: polygon(100% 55%, 84% 55%, 84% 100%, 100% 100%);
+  opacity: .75;
+}
+.parallaxInvite .art--colosseum {
+  left: calc(70 * var(--u));
+  top: calc(462 * var(--u));
+  width: calc(326 * var(--u));
+  height: auto;
+  opacity: .9;
+  filter: sepia(.6) saturate(.52) brightness(.95) contrast(.86) blur(calc(.32 * var(--u)));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 90%, transparent 100%);
+  z-index: 4;
+}
+.parallaxInvite .world > img[data-layer="colosseum"] {
+  left: calc(-27 * var(--u));
+  top: calc(-46 * var(--u));
+  width: calc(532 * var(--u));
+  height: calc(942 * var(--u));
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 43%;
+  z-index: 1;
+  opacity: 1;
+  filter: saturate(.94) contrast(.96) brightness(1.01);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.parallaxInvite .tree-ethereal {
+  left: 0;
+  top: 0;
+  width: calc(478 * var(--u));
+  height: calc(258 * var(--u));
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, .5) 70%, transparent 97%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, .5) 70%, transparent 97%);
+}
+.parallaxInvite .ethereal-tree {
+  position: absolute;
+  height: auto;
+  opacity: .34;
+  clip-path: inset(0 0 34% 0);
+  filter: grayscale(.28) sepia(.24) hue-rotate(46deg) saturate(.5) brightness(1.26) contrast(.8);
+}
+.parallaxInvite .ethereal-tree--1 {
+  left: calc(-132 * var(--u));
+  top: calc(-140 * var(--u));
+  width: calc(436 * var(--u));
+  transform: rotate(4deg);
+  animation: crown-sway 6.2s ease-in-out -1.2s infinite alternate;
+}
+.parallaxInvite .ethereal-tree--2 {
+  left: calc(164 * var(--u));
+  top: calc(-152 * var(--u));
+  width: calc(448 * var(--u));
+  transform: scaleX(-1) rotate(-5deg);
+  animation: crown-sway 7.0s ease-in-out -3.6s infinite alternate;
+}
+@keyframes crown-sway {
+  0% {
+    translate: calc(var(--u) * -5) 0;
+    rotate: -1deg;
+  }
+  100% {
+    translate: calc(var(--u) * 5) 0;
+    rotate: 1deg;
+  }
+}
+.parallaxInvite .pillar {
+  height: auto;
+  pointer-events: none;
+  filter: sepia(.47) saturate(.6) brightness(.9) contrast(.95);
+  z-index: 8;
+}
+.parallaxInvite .pillar--left {
+  left: calc(-34 * var(--u));
+  top: calc(142 * var(--u));
+  width: calc(452 * var(--u));
+  clip-path: inset(0 0 0 4%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 29%, rgba(0, 0, 0, .8) 33%, rgba(0, 0, 0, 0) 37%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 29%, rgba(0, 0, 0, .8) 33%, rgba(0, 0, 0, 0) 37%);
+  opacity: .97;
+}
+.parallaxInvite .pillar--right {
+  left: calc(390 * var(--u));
+  top: calc(152 * var(--u));
+  width: calc(466 * var(--u));
+  clip-path: inset(0 0 0 6.4%);
+  opacity: .97;
+}
+.parallaxInvite .pillar-creeper {
+  pointer-events: none;
+  z-index: 10;
+  opacity: .92;
+}
+.parallaxInvite .pillar-creeper .sway {
+  filter: sepia(.12) saturate(.78) brightness(.98) contrast(.94);
+  --s-origin: 35% 0%;
+  --s-rot: 1.8;
+  --s-x: 3.0;
+  --s-y: 2.0;
+  --s-dur: 4.8s;
+}
+.parallaxInvite .pillar-creeper--left {
+  left: calc(-42 * var(--u));
+  top: calc(108 * var(--u));
+  width: calc(186 * var(--u));
+}
+.parallaxInvite .pillar-creeper--left .sway {
+  --s-delay: -1.4s;
+}
+.parallaxInvite .pillar-creeper--right {
+  left: calc(332 * var(--u));
+  top: calc(126 * var(--u));
+  width: calc(180 * var(--u));
+}
+.parallaxInvite .pillar-creeper--right .sway {
+  --s-delay: -3.6s;
+  --s-origin: 65% 0%;
+  --s-rot: 2.0;
+  --s-dur: 4.5s;
+}
+.parallaxInvite .art--garden {
+  left: calc(-81 * var(--u));
+  bottom: calc(-14 * var(--u));
+  width: calc(640 * var(--u));
+  z-index: 12;
+}
+.parallaxInvite .art--garden .sway {
+  filter: saturate(.8) sepia(.08) brightness(.95) contrast(.94);
+  --s-origin: 50% 100%;
+  --s-rot: .55;
+  --s-x: 4.2;
+  --s-y: 2.4;
+  --s-dur: 6.2s;
+  --s-delay: -2.2s;
+}
+.parallaxInvite .flower-cluster {
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 16;
+}
+.parallaxInvite .flower-cluster__sway {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: cluster-sway var(--c-dur, 6.2s) ease-in-out var(--c-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+@keyframes cluster-sway {
+  0% {
+    transform: translate(calc(var(--c-x, 3.8) * var(--u) * -1), calc(var(--c-y, 1.5) * var(--u) * -1))
+      rotate(calc(var(--c-rot, 1.2) * -1deg));
+  }
+  100% {
+    transform: translate(calc(var(--c-x, 3.8) * var(--u)), calc(var(--c-y, 1.5) * var(--u)))
+      rotate(calc(var(--c-rot, 1.2) * 1deg));
+  }
+}
+.parallaxInvite .flower-cluster--bl .flower-cluster__sway {
+  --c-delay: -1.8s;
+  --c-dur: 5.4s;
+}
+.parallaxInvite .flower-cluster--br .flower-cluster__sway {
+  --c-delay: -4.1s;
+  --c-dur: 5.0s;
+  --c-rot: 1.35;
+}
+.parallaxInvite .flower-cluster__inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  will-change: scale, opacity;
+}
+.parallaxInvite .flower-cluster__inner img {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: saturate(.7) sepia(.1) hue-rotate(-6deg) brightness(.95) contrast(.92);
+}
+.parallaxInvite .flower-cluster--bl,
+.parallaxInvite .flower-cluster--br {
+  bottom: calc(-47 * var(--u));
+  width: calc(250 * var(--u));
+  height: calc(272 * var(--u));
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 79%, rgba(0, 0, 0, .82) 89%, rgba(0, 0, 0, .3) 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 79%, rgba(0, 0, 0, .82) 89%, rgba(0, 0, 0, .3) 96%, transparent 100%);
+}
+.parallaxInvite .flower-cluster--bl {
+  left: calc(-20 * var(--u));
+}
+.parallaxInvite .flower-cluster--br {
+  right: calc(-20 * var(--u));
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 79%, rgba(0, 0, 0, .82) 89%, rgba(0, 0, 0, .3) 96%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 79%, rgba(0, 0, 0, .82) 89%, rgba(0, 0, 0, .3) 96%, transparent 100%);
+}
+.parallaxInvite .flower-cluster--bl .flower-cluster__inner img,
+.parallaxInvite .flower-cluster--br .flower-cluster__inner img {
+  left: calc(-10 * var(--u));
+  top: calc(-6 * var(--u));
+  width: calc(774 * var(--u));
+}
+.parallaxInvite .flower-cluster__inner--mirror {
+  transform: scaleX(-1);
+}
+.parallaxInvite .vine-pink {
+  left: calc(-34 * var(--u));
+  top: calc(-40 * var(--u));
+  width: calc(546 * var(--u));
+  z-index: 20;
+  opacity: .97;
+}
+.parallaxInvite .vine-pink .sway {
+  filter: saturate(.8) sepia(.07) brightness(.97) contrast(.94);
+  --s-origin: 50% 0%;
+  --s-rot: .95;
+  --s-x: 5.2;
+  --s-y: 2.6;
+  --s-dur: 5.2s;
+  --s-delay: -1.1s;
+}
+.parallaxInvite .vine-purple {
+  pointer-events: none;
+}
+.parallaxInvite .vine-purple .sway {
+  filter: saturate(.84) brightness(1.02) contrast(.95);
+  --s-origin: 30% 0%;
+  --s-rot: 2.2;
+  --s-x: 4.2;
+  --s-y: 2.8;
+  --s-dur: 4.6s;
+}
+.parallaxInvite .vine-purple--left {
+  left: calc(-42 * var(--u));
+  top: calc(-22 * var(--u));
+  width: calc(168 * var(--u));
+  z-index: 22;
+  opacity: .95;
+}
+.parallaxInvite .vine-purple--left .sway {
+  --s-delay: -2.1s;
+}
+.parallaxInvite .vine-purple--right {
+  right: calc(-44 * var(--u));
+  top: calc(-28 * var(--u));
+  width: calc(172 * var(--u));
+  z-index: 22;
+  opacity: .95;
+}
+.parallaxInvite .vine-purple--right .sway {
+  --s-delay: -3.7s;
+  --s-origin: 70% 0%;
+  --s-rot: 2.4;
+  --s-dur: 4.2s;
+}
+.parallaxInvite .hero {
+  position: absolute;
+  top: calc(254 * var(--u));
+  right: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.parallaxInvite .hero.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+.parallaxInvite .hero:focus {
+  outline: none;
+}
+.parallaxInvite .hero__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+.parallaxInvite .hero .ltr {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(var(--dx, 0px));
+  will-change: transform, opacity;
+}
+.parallaxInvite .hero__line--amp .ltr {
+  transform: translateX(0) scale(.72);
+}
+.parallaxInvite .hero.is-visible .ltr {
+  animation: hero-letter-in .95s cubic-bezier(.19, .86, .28, 1) var(--ld, 0s) both;
+}
+.parallaxInvite .hero.is-visible .hero__line--amp .ltr {
+  animation-name: hero-letter-in-amp;
+}
+.parallaxInvite .hero.is-instant .ltr,
+.parallaxInvite .hero.is-instant .hero__line--amp .ltr {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+@keyframes hero-letter-in {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--dx, 0px)) scale(.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes hero-letter-in-amp {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(.72);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+.parallaxInvite .hero__line--intro {
+  margin-bottom: calc(15 * var(--u));
+  font-size: calc(30.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: calc(.1 * var(--u));
+  color: #34453c;
+}
+.parallaxInvite .hero__line--name {
+  font-size: calc(68 * var(--u));
+  font-weight: 500;
+  letter-spacing: calc(.5 * var(--u));
+  color: #314239;
+}
+.parallaxInvite .hero__line--rahma {
+  margin-left: calc(-.5 * var(--u));
+}
+.parallaxInvite .hero__line--amp {
+  margin-top: calc(4 * var(--u));
+  margin-bottom: calc(3 * var(--u));
+  font-size: calc(43 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+  color: #33443b;
+}
+.parallaxInvite .hero__line--dika {
+  margin-left: calc(-.3 * var(--u));
+}
+.parallaxInvite .hero .ltr.space {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+.parallaxInvite .butterflies {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+  opacity: 0;
+  perspective: calc(860 * var(--u));
+  perspective-origin: 50% 42%;
+  transform-style: preserve-3d;
+  transition: opacity .9s ease;
+}
+.parallaxInvite .butterfly {
+  --wing-a: #f9d15a;
+  --wing-b: #eb9d2e;
+  --wing-c: #c7651c;
+  --wing-dark: #8c4518;
+  --spot: #4b2911;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: block;
+  width: calc(56 * var(--u) * var(--s, 1));
+  height: calc(44 * var(--u) * var(--s, 1));
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.parallaxInvite .butterfly--yellow {
+  --wing-a: #f9ea7d;
+  --wing-b: #e6c33f;
+  --wing-c: #b98524;
+  --wing-dark: #8d641d;
+  --spot: #4a3a18;
+}
+.parallaxInvite .butterfly--cream {
+  --wing-a: #fbf1cd;
+  --wing-b: #e8d6a2;
+  --wing-c: #c0a56c;
+  --wing-dark: #927a50;
+  --spot: #68593c;
+}
+.parallaxInvite .butterfly__inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotateX(16deg);
+  transform-style: preserve-3d;
+}
+.parallaxInvite .bf-wing {
+  position: absolute;
+  top: 2%;
+  display: block;
+  width: 51%;
+  height: 96%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  filter: drop-shadow(0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(34, 46, 36, .32));
+}
+.parallaxInvite .bf-wing::before,
+.parallaxInvite .bf-wing::after {
+  content: "";
+  position: absolute;
+  display: block;
+}
+.parallaxInvite .bf-wing::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68%;
+  clip-path: polygon(100% 4%, 86% 0%, 64% 3%, 40% 12%, 18% 30%, 4% 52%, 3% 68%, 16% 78%, 38% 74%, 64% 64%, 100% 58%);
+  background:
+    radial-gradient(circle at 26% 56%, var(--spot) 0 5%, transparent 5.8%),
+    radial-gradient(circle at 50% 38%, var(--spot) 0 4%, transparent 4.8%),
+    radial-gradient(circle at 76% 24%, rgba(255, 248, 205, .62) 0 5%, transparent 5.8%),
+    radial-gradient(circle at 14% 66%, rgba(255, 244, 190, .42) 0 4%, transparent 4.8%),
+    repeating-linear-gradient(118deg, transparent 0 8%, rgba(82, 45, 17, .34) 8.6% 10%, transparent 10.6% 16%),
+    linear-gradient(135deg, var(--wing-a) 0%, var(--wing-b) 45%, var(--wing-c) 100%);
+}
+.parallaxInvite .bf-wing::after {
+  top: 43%;
+  left: 12%;
+  width: 88%;
+  height: 57%;
+  clip-path: polygon(100% 0%, 78% 8%, 52% 4%, 28% 18%, 10% 42%, 3% 64%, 12% 82%, 34% 94%, 58% 88%, 82% 74%, 100% 60%);
+  background:
+    radial-gradient(circle at 44% 50%, var(--spot) 0 7%, transparent 7.8%),
+    radial-gradient(circle at 70% 68%, var(--spot) 0 5%, transparent 5.8%),
+    radial-gradient(circle at 76% 24%, rgba(255, 248, 205, .45) 0 5%, transparent 5.8%),
+    repeating-linear-gradient(72deg, transparent 0 13%, rgba(82, 45, 17, .3) 13.5% 15%, transparent 15.5% 25%),
+    linear-gradient(150deg, var(--wing-b) 0%, var(--wing-c) 58%, var(--wing-dark) 100%);
+}
+.parallaxInvite .bf-wing--l {
+  left: 0;
+  transform-origin: 100% 54%;
+  animation: bf-flap-left var(--flap, .4s) ease-in-out infinite alternate;
+}
+.parallaxInvite .bf-wing--r {
+  right: 0;
+  transform-origin: 0% 54%;
+  animation: bf-flap-right var(--flap, .4s) ease-in-out infinite alternate;
+}
+.parallaxInvite .bf-wing--r::before {
+  transform: scaleX(-1);
+}
+.parallaxInvite .bf-wing--r::after {
+  left: 0;
+  right: auto;
+  transform: scaleX(-1);
+}
+.parallaxInvite .butterfly--two .bf-wing--l,
+.parallaxInvite .butterfly--three .bf-wing--l,
+.parallaxInvite .butterfly--five .bf-wing--l {
+  animation-delay: -.12s;
+}
+.parallaxInvite .butterfly--two .bf-wing--r,
+.parallaxInvite .butterfly--three .bf-wing--r,
+.parallaxInvite .butterfly--five .bf-wing--r {
+  animation-delay: -.12s;
+}
+.parallaxInvite .bf-body {
+  position: absolute;
+  top: 13%;
+  left: calc(50% - 1.4 * var(--u) * var(--s, 1));
+  width: calc(2.8 * var(--u) * var(--s, 1));
+  height: 74%;
+  border-radius: 50%;
+  transform: translateZ(3px);
+  background:
+    radial-gradient(circle at 50% 5%, #4b3520 0 10%, transparent 12%),
+    linear-gradient(180deg, #5c462d 0%, #2a2016 55%, #1a140f 100%);
+  box-shadow: 0 calc(.6 * var(--u)) calc(1 * var(--u)) rgba(30, 24, 16, .35);
+}
+.parallaxInvite .bf-body::before,
+.parallaxInvite .bf-body::after {
+  content: "";
+  position: absolute;
+  top: -38%;
+  left: 50%;
+  width: calc(8.5 * var(--u) * var(--s, 1));
+  height: calc(9 * var(--u) * var(--s, 1));
+  border-top: calc(.95 * var(--u)) solid #3d2f1f;
+  border-radius: 60% 60% 0 0;
+}
+.parallaxInvite .bf-body::before {
+  transform-origin: 0 100%;
+  transform: translateX(-100%) rotate(-26deg);
+}
+.parallaxInvite .bf-body::after {
+  transform-origin: 100% 100%;
+  transform: translateX(0) rotate(26deg);
+}
+@keyframes bf-flap-left {
+  0% { transform: rotateY(-48deg) rotateZ(-4deg); }
+  100% { transform: rotateY(-6deg) rotateZ(-1deg); }
+}
+@keyframes bf-flap-right {
+  0% { transform: rotateY(48deg) rotateZ(4deg); }
+  100% { transform: rotateY(6deg) rotateZ(1deg); }
+}
+.parallaxInvite .motes {
+  position: absolute;
+  inset: 0;
+  z-index: 27;
+  overflow: hidden;
+  pointer-events: none;
+}
+.parallaxInvite .mote {
+  position: absolute;
+  display: block;
+  width: calc(var(--size, 3) * var(--u));
+  height: calc(var(--size, 3) * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 221, .95) 0%, rgba(255, 244, 204, .35) 52%, rgba(255, 244, 204, 0) 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.parallaxInvite .mote--petal {
+  height: calc(var(--size, 3) * 0.62 * var(--u));
+  border-radius: 70% 30% 65% 35% / 55% 45% 55% 45%;
+  background: linear-gradient(135deg, #f8dfe3 0%, #e9b5c0 55%, #c88e9c 100%);
+  box-shadow: inset 0 0 0 1px rgba(160, 96, 110, .24);
+}
+.parallaxInvite .forest-exit {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+.parallaxInvite .forest-group {
+  position: absolute;
+  inset: 0;
+}
+.parallaxInvite .tree {
+  position: absolute;
+  height: auto;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: tree-sway var(--dur, 5.2s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes tree-sway {
+  0% {
+    translate: calc(var(--sway, 6) * var(--u) * -1) calc(var(--sway-y, 0) * var(--u) * -1);
+    rotate: calc(var(--tilt, 0.5) * -1deg);
+  }
+  100% {
+    translate: calc(var(--sway, 6) * var(--u)) calc(var(--sway-y, 0) * var(--u));
+    rotate: calc(var(--tilt, 0.5) * 1deg);
+  }
+}
+.parallaxInvite .forest-back .tree {
+  opacity: .8;
+}
+.parallaxInvite .tree--b3 { left: calc(-300 * var(--u)); top: calc(-60 * var(--u)); width: calc(590 * var(--u)); }
+.parallaxInvite .tree--b4 { left: calc(130 * var(--u)); top: calc(-80 * var(--u)); width: calc(568 * var(--u)); }
+.parallaxInvite .tree--b5 { left: calc(-58 * var(--u)); top: calc(-20 * var(--u)); width: calc(584 * var(--u)); }
+.parallaxInvite .forest-mid .tree {
+  opacity: .97;
+}
+.parallaxInvite .tree--m3 { left: calc(-250 * var(--u)); top: calc(-170 * var(--u)); width: calc(520 * var(--u)); }
+.parallaxInvite .tree--m4 { left: calc(170 * var(--u)); top: calc(-190 * var(--u)); width: calc(500 * var(--u)); }
+.parallaxInvite .tree--m5 { left: calc(-82 * var(--u)); top: calc(250 * var(--u)); width: calc(492 * var(--u)); }
+.parallaxInvite .tree--r2 { left: calc(140 * var(--u)); top: calc(-24 * var(--u)); width: calc(514 * var(--u)); }
+.parallaxInvite .tree--r1 { left: calc(126 * var(--u)); top: calc(214 * var(--u)); width: calc(560 * var(--u)); }
+.parallaxInvite .forest-front-bottom .tree {
+  filter: blur(calc(5 * var(--u)));
+  opacity: .98;
+}
+.parallaxInvite .tree--f3 { left: calc(-392 * var(--u)); top: calc(340 * var(--u)); width: calc(700 * var(--u)); }
+.parallaxInvite .tree--f4 { left: calc(224 * var(--u)); top: calc(380 * var(--u)); width: calc(700 * var(--u)); }
+.parallaxInvite .tree--f5 { left: calc(-196 * var(--u)); top: calc(600 * var(--u)); width: calc(748 * var(--u)); filter: blur(calc(6 * var(--u))); }
+.parallaxInvite .sway {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: var(--s-origin, 50% 0%);
+  animation: gentle-sway var(--s-dur, 5.6s) ease-in-out var(--s-delay, 0s) infinite alternate;
+  will-change: transform, scale, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   ANIMATION IN BUNGA — mekar dari 0% ke 100% (tanpa opacity) sekaligus
+   masuk dari posisi off-screen sesuai sisi tepinya ke posisi sekarang.
+   Durasi, delay, dan easing tiap bunga dibuat bervariasi (tidak serentak).
+   Bunga tersembunyi (scale 0) sampai proses buka dimulai (is-opening), lalu
+   beranimasi bersamaan dengan pohon yang membuka — lama & halus.
+   -------------------------------------------------------------------------- */
+.parallaxInvite .sway,
+.parallaxInvite .flower-cluster__inner {
+  scale: 0;
+}
+/* Bunga tengah atas (swag mawar pink): tanpa scale-in, hanya animasi posisi
+   turun dari atas layar (off-top) ke tepi atas — langsung jalan saat tombol
+   Buka Undangan diklik agar bagian atas background tidak terlihat bocor. */
+.parallaxInvite .vine-pink .sway {
+  scale: 1;
+  /* Benar-benar di luar layar (off-screen atas), bukan sekadar di tepi atas. */
+  translate: 0 calc(-1300 * var(--u));
+  transform-origin: 50% 0%;
+}
+.parallaxInvite .vine-purple--left .sway {
+  --in-dur: 3s;
+  --in-delay: .12s;
+  --in-x: 0px;
+  --in-y: calc(-700 * var(--u));
+  transform-origin: 0% 0%;
+}
+.parallaxInvite .vine-purple--right .sway {
+  --in-dur: 2.75s;
+  --in-delay: .22s;
+  --in-x: 0px;
+  --in-y: calc(-700 * var(--u));
+  transform-origin: 100% 0%;
+}
+.parallaxInvite .pillar-creeper--left .sway {
+  --in-dur: 2.9s;
+  --in-delay: .1s;
+  --in-x: calc(-360 * var(--u));
+  --in-y: 0px;
+  transform-origin: 0% 0%;
+}
+.parallaxInvite .pillar-creeper--right .sway {
+  --in-dur: 2.65s;
+  --in-delay: .18s;
+  --in-x: calc(360 * var(--u));
+  --in-y: 0px;
+  transform-origin: 100% 0%;
+}
+.parallaxInvite .art--garden .sway {
+  --in-dur: 3.15s;
+  --in-delay: .05s;
+  --in-ease: cubic-bezier(.22, .61, .36, 1);
+  --in-x: 0px;
+  --in-y: calc(640 * var(--u));
+  transform-origin: 50% 100%;
+}
+.parallaxInvite .flower-cluster--bl .flower-cluster__inner {
+  --in-dur: 2.85s;
+  --in-delay: .26s;
+  --in-x: 0px;
+  --in-y: calc(760 * var(--u));
+}
+.parallaxInvite .flower-cluster--br .flower-cluster__inner {
+  --in-dur: 3.05s;
+  --in-delay: .34s;
+  --in-x: 0px;
+  --in-y: calc(760 * var(--u));
+}
+
+.parallaxInvite.is-opening .sway {
+  animation:
+    flower-bloom-in var(--in-dur, 2.8s) var(--in-ease, cubic-bezier(.37, 0, .63, 1)) var(--in-delay, 0s) both,
+    gentle-sway var(--s-dur, 5.6s) ease-in-out var(--s-delay, 0s) infinite alternate;
+}
+.parallaxInvite.is-opening .flower-cluster__inner {
+  animation: flower-bloom-in var(--in-dur, 2.8s) var(--in-ease, cubic-bezier(.37, 0, .63, 1)) var(--in-delay, 0s) both;
+}
+.parallaxInvite.is-opening .vine-pink .sway {
+  animation:
+    vine-drop-in 2.2s cubic-bezier(.22, .61, .36, 1) 0s both,
+    gentle-sway var(--s-dur, 5.2s) ease-in-out var(--s-delay, -1.1s) infinite alternate;
+}
+@keyframes flower-bloom-in {
+  0% {
+    scale: 0;
+    translate: var(--in-x, 0px) var(--in-y, 0px);
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes vine-drop-in {
+  0% {
+    translate: 0 calc(-1300 * var(--u));
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes gentle-sway {
+  0% {
+    transform: translate(calc(var(--s-x, 1.6) * var(--u) * -1), calc(var(--s-y, 1.2) * var(--u) * -1))
+      rotate(calc(var(--s-rot, 1) * -1deg));
+  }
+  100% {
+    transform: translate(calc(var(--s-x, 1.6) * var(--u)), calc(var(--s-y, 1.2) * var(--u)))
+      rotate(calc(var(--s-rot, 1) * 1deg));
+  }
+}
+.parallaxInvite .scene-haze {
+  position: absolute;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 74% 60% at 50% 48%, rgba(246, 246, 239, .78) 0%, rgba(240, 243, 236, .46) 46%, rgba(238, 242, 235, 0) 82%);
+  opacity: .5;
+  will-change: opacity;
+}
+.parallaxInvite .open-gate {
+  position: absolute;
+  top: 64.5%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 28 * var(--u));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(13 * var(--u));
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transition:
+    opacity .7s ease,
+    transform .85s var(--ease-soft),
+    visibility .7s ease;
+}
+.parallaxInvite .open-gate::before {
+  content: "";
+  position: absolute;
+  inset: calc(-66 * var(--u)) calc(-100 * var(--u));
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(10, 22, 15, .56) 0%, rgba(10, 22, 15, .28) 44%, rgba(10, 22, 15, 0) 73%);
+}
+.parallaxInvite .open-gate.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -46%) scale(.92);
+  pointer-events: none;
+}
+.parallaxInvite .open-gate__eyebrow {
+  color: #f5eedf;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: calc(15.5 * var(--u));
+  font-weight: 600;
+  letter-spacing: calc(2.8 * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 calc(2 * var(--u)) calc(9 * var(--u)) rgba(6, 16, 10, .78);
+  opacity: .95;
+}
+.parallaxInvite .open-invite {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding: calc(14 * var(--u)) calc(33 * var(--u));
+  border: 1px solid rgba(255, 251, 241, .72);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f9f2e3 0%, #ebe0c9 55%, #dbcdab 100%);
+  color: #2b3d32;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: calc(23 * var(--u));
+  font-weight: 600;
+  letter-spacing: calc(.8 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 calc(12 * var(--u)) calc(34 * var(--u)) rgba(6, 15, 10, .5),
+    0 0 0 calc(4 * var(--u)) rgba(247, 238, 218, .13),
+    inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, .68);
+  transition:
+    transform .35s var(--ease-soft),
+    box-shadow .35s ease,
+    background .35s ease;
+}
+.parallaxInvite .open-invite::after {
+  content: "";
+  position: absolute;
+  inset: calc(-9 * var(--u));
+  border: 1px solid rgba(248, 238, 214, .45);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: gate-pulse 2.8s ease-in-out infinite;
+}
+@keyframes gate-pulse {
+  0%, 100% { opacity: .28; transform: scale(.975); }
+  50% { opacity: .8; transform: scale(1.035); }
+}
+.parallaxInvite .open-invite span {
+  display: block;
+}
+.parallaxInvite .open-invite svg {
+  width: calc(21 * var(--u));
+  height: calc(21 * var(--u));
+  transition: transform .35s var(--ease-soft);
+}
+.parallaxInvite .open-invite:hover,
+.parallaxInvite .open-invite:focus-visible {
+  outline: none;
+  transform: translateY(calc(-3 * var(--u))) scale(1.035);
+  box-shadow:
+    0 calc(16 * var(--u)) calc(42 * var(--u)) rgba(6, 15, 10, .58),
+    0 0 0 calc(6 * var(--u)) rgba(247, 238, 218, .2),
+    inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, .72);
+}
+.parallaxInvite .open-invite:hover svg {
+  transform: translateX(calc(4 * var(--u)));
+}
+.parallaxInvite .open-invite:active {
+  transform: translateY(0) scale(.985);
+}
+.parallaxInvite .atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+.parallaxInvite .atmosphere--vignette {
+  background:
+    radial-gradient(ellipse 78% 74% at 50% 48%, rgba(20, 33, 25, 0) 52%, rgba(20, 33, 25, .3) 100%),
+    linear-gradient(180deg, rgba(27, 43, 33, .2) 0%, rgba(27, 43, 33, 0) 16%, rgba(27, 43, 33, 0) 84%, rgba(20, 35, 27, .28) 100%);
+}
+.parallaxInvite .atmosphere--warmth {
+  background:
+    linear-gradient(180deg, rgba(255, 240, 204, .15) 0%, rgba(255, 240, 204, .02) 28%, rgba(255, 240, 204, 0) 55%, rgba(28, 52, 42, .12) 100%);
+  mix-blend-mode: soft-light;
+}
+.parallaxInvite .atmosphere--grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: calc(180 * var(--u)) calc(180 * var(--u));
+  opacity: .11;
+  mix-blend-mode: soft-light;
+}
+.parallaxInvite .atmosphere--softlight {
+  background:
+    radial-gradient(ellipse 56% 34% at 52% 35%, rgba(255, 252, 238, .2) 0%, rgba(255, 252, 238, 0) 74%);
+  mix-blend-mode: screen;
+}
+.parallaxInvite .replay-btn {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 249, 233, .3);
+  border-radius: 50%;
+  background: rgba(24, 36, 29, .42);
+  color: #faf2df;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: opacity .35s ease, transform .35s var(--ease-soft), background .25s ease;
+}
+.parallaxInvite .replay-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.parallaxInvite .replay-btn.is-visible {
+  opacity: .68;
+  pointer-events: auto;
+}
+.parallaxInvite .replay-btn:hover,
+.parallaxInvite .replay-btn:focus-visible {
+  opacity: 1;
+  background: rgba(35, 52, 42, .68);
+  transform: rotate(-36deg) scale(1.06);
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+.parallaxInvite .bf-wing,
+.parallaxInvite .butterfly,
+.parallaxInvite .open-invite::after,
+.parallaxInvite .tree,
+.parallaxInvite .sway,
+.parallaxInvite .flower-cluster__sway,
+.parallaxInvite .flower-cluster__inner,
+.parallaxInvite .ethereal-tree {
+    animation: none !important;
+  }
+.parallaxInvite .sway,
+.parallaxInvite .flower-cluster__inner {
+    scale: 1 !important;
+    translate: 0 0 !important;
+  }
+.parallaxInvite .open-gate,
+.parallaxInvite .replay-btn {
+    transition: none !important;
+  }
+.parallaxInvite .bf-wing {
+    transform: none !important;
+  }
+.parallaxInvite .butterfly {
+    filter: none;
+  }
+
+}
+.parallaxInvite .art--couple {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   Root komponen Parallax (di-scope agar tidak memengaruhi halaman v16)
+   ========================================================================== */
+.parallaxInvite {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a241f;
+  color: var(--ink, #34443b);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.parallaxInvite *,
+.parallaxInvite *::before,
+.parallaxInvite *::after {
+  box-sizing: border-box;
+}
+
+.parallaxInvite .page-bg,
+.parallaxInvite .viewport {
+  position: absolute;
+}
+
+.parallaxInvite .viewport {
+  z-index: 2;
+  display: block;
+}
+
+/* Panggung selalu terpusat penuh (juga saat lebih lebar dari kolom undangan),
+   bukan aman-ke-kiri seperti grid place-items: center. */
+.parallaxInvite .stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.parallaxInvite .hero__line--name {
+  font-size: calc(68 * var(--u) * var(--name-scale, 1));
+}
+
+/* Teks lengkap cover pada gerbang pembuka (data dinamis dari undangan v16):
+   THE WEDDING OF / nama pengantin / tanggal acara / Kepada Yth : / nama tamu */
+.parallaxInvite .open-gate {
+  top: 50%;
+  pointer-events: none;
+}
+
+.parallaxInvite .open-gate::before {
+  inset: calc(-84 * var(--u)) calc(-120 * var(--u));
+  background: radial-gradient(ellipse at center, rgba(10, 22, 15, .62) 0%, rgba(10, 22, 15, .34) 46%, rgba(10, 22, 15, 0) 74%);
+}
+
+.parallaxInvite .open-gate__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(100% - 8 * var(--u));
+  color: #f7f1e3;
+  text-align: center;
+  text-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(6, 16, 10, .82);
+}
+
+.parallaxInvite .open-gate__eyebrow {
+  margin: 0;
+  color: #f5eedf;
+  font-family: "Quicksand", "Cormorant Garamond", Georgia, serif;
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  letter-spacing: calc(2.6 * var(--u));
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-shadow: 0 calc(2 * var(--u)) calc(9 * var(--u)) rgba(6, 16, 10, .78);
+  opacity: .86;
+}
+
+.parallaxInvite .open-gate__names {
+  margin: calc(10 * var(--u)) 0 calc(7 * var(--u));
+  color: #fcf7ec;
+  font-family: "Qageto", "Cormorant Garamond", Georgia, serif;
+  font-size: calc(35 * var(--u) * var(--gate-name-scale, 1));
+  font-weight: 400;
+  letter-spacing: calc(2.2 * var(--u));
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 0 calc(2 * var(--u)) calc(12 * var(--u)) rgba(6, 16, 10, .86);
+}
+
+.parallaxInvite .open-gate__date {
+  margin: 0 0 calc(13 * var(--u));
+  color: #f5eedf;
+  font-family: "Quicksand", "Cormorant Garamond", Georgia, serif;
+  font-size: calc(13.5 * var(--u));
+  font-weight: 400;
+  letter-spacing: calc(1.4 * var(--u));
+  line-height: 1.2;
+  opacity: .92;
+}
+
+.parallaxInvite .open-gate__guest-label {
+  margin: 0;
+  color: #f5eedf;
+  font-family: "Quicksand", "Cormorant Garamond", Georgia, serif;
+  font-size: calc(12 * var(--u));
+  font-weight: 500;
+  letter-spacing: calc(1.1 * var(--u));
+  line-height: 1.2;
+  opacity: .86;
+}
+
+.parallaxInvite .open-gate__guest-name {
+  margin: calc(4 * var(--u)) 0 0;
+  color: #fffaf0;
+  font-family: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  font-size: calc(24 * var(--u));
+  font-weight: 400;
+  letter-spacing: calc(.3 * var(--u));
+  line-height: 1.25;
+  text-shadow: 0 calc(2 * var(--u)) calc(11 * var(--u)) rgba(6, 16, 10, .86);
+}

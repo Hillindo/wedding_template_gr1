@@ -7,7 +7,7 @@
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow-x: clip;
   background: #051e31;
 }
 
@@ -15,6 +15,10 @@
   display: none;
 }
 
+/* Mobile/portrait (<1024px): biarkan dokumen yang menggulir.
+   Jangan jadikan viewport scroll container tanpa tinggi tetap, karena
+   overscroll-behavior-y: contain pada elemen non-scrollable dapat memblokir
+   scroll halaman di Android/touch. */
 .invitationViewport {
   position: relative;
   z-index: 1;
@@ -22,12 +26,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   margin-left: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scroll-behavior: smooth;
   background: #051e31;
-  -webkit-overflow-scrolling: touch;
 }
 
 .invitationContent {
@@ -80,6 +79,12 @@
     flex: 0 0 min(448px, 100vw);
     width: min(448px, 100vw);
     height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
     border-left: 1px solid rgb(255 255 255 / 12%);
     box-shadow: -16px 0 48px rgb(0 0 0 / 30%);
   }

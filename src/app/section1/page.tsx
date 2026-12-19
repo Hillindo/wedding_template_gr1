@@ -87,7 +87,7 @@ transformOrigin: 'center', // Rotate around the center
 }}
 >
         <div className="h-full max-w-full flex justify-center mb-4">
-            <img src="/logo/iconpastinikah.svg" className=" w-2/5 animate-moveDown-1" alt="" rel="preload" fetchPriority="high" />
+            <img src="/logo/tamunelo.svg" className=" w-2/5 animate-moveDown-1" alt="" rel="preload" fetchPriority="high" />
         </div>
 </motion.div>
         <div className="w-full h-auto text-center font-quicksand tracking-[3px] text-[13px] opacity-80 md:text-lg xl:text-[13px] text-black animate-moveDown-1">

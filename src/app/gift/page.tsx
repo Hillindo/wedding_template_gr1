@@ -148,7 +148,7 @@ export default function Gift ({data}:any) {
                                 <strong> {res.owner_name}</strong>
                               </div>
                               </div>
-                              <img src="/logo/iconpastinikah.svg" alt="" className="w-[30%] ml-auto" />
+                              <img src="/logo/tamunelo.svg" alt="" className="w-[30%] ml-auto" />
                               </div>
                               ) : null}
                                 
@@ -202,7 +202,7 @@ export default function Gift ({data}:any) {
                                 <strong> {res.owner_name}</strong>
                               </div>
                               </div>
-                              <img src="/logo/iconpastinikah.svg" alt="" className="w-[30%] ml-auto" rel="preload" />
+                              <img src="/logo/tamunelo.svg" alt="" className="w-[30%] ml-auto" rel="preload" />
                               </div>
                               ) : null}
                             

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Front from "./front/page";
-import Section1 from "./section1/page";
+import ParallaxInvitation from "./component/parallax/ParallaxInvitation";
 import Section2 from "./section2/page";
 import Couple from "./couple/page";
-import Date from "./date/page";
+import DateSection from "./date/page";
 import Event from "./event/page";
 import Greeting from "./greeting/page";
 import Gift from "./gift/page";
@@ -40,9 +39,12 @@ export default function InvitationPageWrapper({
   guestName,
 }: InvitationPageWrapperProps) {
   const [localGuestName, setLocalGuestName] = useState(guestName || "");
+  const [eventDate, setEventDate] = useState("");
   const [isItemNotPaid, setIsItemNotPaid] = useState(false);
   const [music, setMusic] = useState("");
-  const [section1Visible, setSection1Visible] = useState(true);
+  // Konten undangan (section setelah halaman pertama parallax) baru dirender
+  // setelah animasi kamera "Buka Undangan" selesai.
+  const [contentReady, setContentReady] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(false);
   const [allImagesLoaded, setAllImagesLoaded] = useState(false);
   const viewportRef = useRef<HTMLElement | null>(null);
@@ -59,6 +61,35 @@ export default function InvitationPageWrapper({
       setIsItemNotPaid(
         Array.isArray(data?.isItemNotPaid) && data.isItemNotPaid.length > 0,
       );
+    }
+  }, [data]);
+
+  // Tanggal acara untuk teks cover pembuka (format sama dengan Front lama).
+  useEffect(() => {
+    try {
+      const rawDate = data?.event?.[0]?.date;
+      if (!rawDate) {
+        setEventDate("");
+        return;
+      }
+      const [dateparts, timeparts] = String(rawDate).split(" ");
+      const [year, month, day] = dateparts.split("-");
+      const [hours = 0, minutes = 0] = timeparts?.split(":") ?? [];
+      const d = new Date(Date.UTC(+year, +month - 1, +day, +hours, +minutes));
+      if (Number.isNaN(d.getTime())) {
+        setEventDate("");
+        return;
+      }
+      setEventDate(
+        d.toLocaleDateString("id-ID", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }),
+      );
+    } catch (error) {
+      console.error("Error parsing event date:", error);
+      setEventDate("");
     }
   }, [data]);
 
@@ -90,6 +121,25 @@ export default function InvitationPageWrapper({
       );
     }
 
+    // Aset visual pembuka parallax (hutan, bunga, sulur) ikut disiapkan agar
+    // tidak muncul bergantian setelah loading selesai.
+    const parallaxAssets = [
+      "/parallax/Tree1.png",
+      "/parallax/random1.png",
+      "/parallax/pink_vine.png",
+      "/parallax/purple_vine.png",
+      "/parallax/flower-png-28715.png",
+    ];
+    parallaxAssets.forEach((assetUrl) => {
+      pending.push(
+        new Promise((resolve) => {
+          const asset = new window.Image();
+          asset.onload = asset.onerror = resolve;
+          asset.src = assetUrl;
+        }),
+      );
+    });
+
     if (pending.length > 0) {
       Promise.all(pending).then(() => {
         window.setTimeout(reveal, 2000);
@@ -105,9 +155,12 @@ export default function InvitationPageWrapper({
 
   // Musik hanya mulai dari interaksi pengguna membuka undangan,
   // bukan autoplay saat komponen dipasang.
-  const handleOpenNextSections = () => {
+  const handleOpenStart = () => {
     setMusicEnabled(true);
-    setSection1Visible(false);
+  };
+
+  const handleOpened = () => {
+    setContentReady(true);
   };
 
   const bride = data?.brideGroomLeft?.[0] || {};
@@ -119,6 +172,11 @@ export default function InvitationPageWrapper({
     .filter(Boolean)
     .join(" & ");
   const frontImage = getFrontImage(data);
+  // Nama panggilan untuk judul halaman pertama parallax (pola sama dengan Front lama).
+  const displayLeft =
+    bride.name_alias || (bride.name_male || bride.name_female || "").split(" ")[0] || "";
+  const displayRight =
+    groom.name_alias || (groom.name_male || groom.name_female || "").split(" ")[0] || "";
 
   return (
     <div className={styles.pageShell}>
@@ -152,20 +210,24 @@ export default function InvitationPageWrapper({
 
           <main
             ref={viewportRef}
-            className={`${styles.invitationViewport} ${section1Visible ? styles.coverIsOpen : ""}`}
+            className={`${styles.invitationViewport} ${!contentReady ? styles.coverIsOpen : ""}`}
           >
-            {section1Visible ? (
-              <Front
-                data={data}
-                guestName={localGuestName}
-                onOpenNextSections={handleOpenNextSections}
-              />
-            ) : (
+            {/* Pembuka (hutan + tombol Buka Undangan) dan halaman pertama
+                parallax; foto latar memakai getFrontImage(data) yang dinamis. */}
+            <ParallaxInvitation
+              backgroundImage={frontImage}
+              leftName={displayLeft}
+              rightName={displayRight}
+              eventDate={eventDate}
+              guestName={localGuestName}
+              onOpenStart={handleOpenStart}
+              onOpened={handleOpened}
+            />
+            {contentReady && (
               <div className={styles.invitationContent}>
-                <Section1 data={data} />
                 <Section2 data={data} />
                 <Couple data={data} />
-                <Date data={data} />
+                <DateSection data={data} />
                 <Event data={data} />
                 <section className="bg-white py-[10%] relative w-full z-40">
                   <div
