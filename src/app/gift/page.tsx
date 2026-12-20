@@ -1,6 +1,7 @@
 "use client";
 import { Button, Modal } from "antd";
 import { useState, useEffect } from 'react';
+import { createPortal } from "react-dom";
 import CopyButton from "next@js/app/component/copybutton/page";
 import Observer from "next@js/app/component/observer/observer-up";
 import Observer2 from "next@js/app/component/observer/observer-moveLeft";
@@ -68,7 +69,7 @@ export default function Gift ({data}:any) {
      <div className=" rounded-3xl bg-center left-0 bg-no-repeat bg-cover bg-blend-multiply h-full w-full absolute z-10 bg-[#051E31]" style={{backgroundImage: `url('/img/bg-1.jpg')`}}></div>
         <div className="w-full flex flex-wrap justify-center items-center gap-5 text-center py-5 bg-transparent z-50">
             <div className="font-amiri text-2xl text-white text-center">
-                Wedding Gift
+                Hadiah Pernikahan
             </div>
             <div className="text-center text-sm mb-5 w-full mx-5 text-white" style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Quicksand"}` }}>    
 				{caption3 ? caption3: defaultCaption3}			
@@ -77,16 +78,16 @@ export default function Gift ({data}:any) {
             <div className="flex justify-center">
             <button className="MobileButton self-stretch bg-black rounded-sm justify-center items-center gap-4 inline-flex w-full text-white text-xs py-2 px-5 font-sans" onClick={openModal}>
                 <span>
-               Send Gift 
+               Kirim Hadiah
                <i className="fas fa-long-arrow-alt-right ml-2"></i>
                 </span>
             </button>
             </div>
         </div>
      </div>
-     {isModalOpen && (
-        <div className="fixed top-0 w-full h-full flex justify-center items-center bg-black bg-opacity-50 z-[60] lg:max-w-lg mx-auto">
-            <div className="bg-white py-2 rounded-lg mx-2 font-lionel max-h-[500px] overflow-y-scroll">
+     {isModalOpen && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 w-full h-full flex justify-center items-center bg-black bg-opacity-50 z-[100] p-4">
+            <div className="bg-white py-2 rounded-lg mx-2 w-full max-w-md text-black font-lionel max-h-[85vh] overflow-y-auto overscroll-contain">
 
                 <div className='border-b flex items-center p-3'>
                     <p className=' text-xl grow font-semibold'>Kirim Hadiah</p>
@@ -95,22 +96,14 @@ export default function Gift ({data}:any) {
                 </div>
                 <div className='p-2 '>
                     <p>
-                        <strong>
-                            Direct Transfer &nbsp;
-                        </strong>
-                        <span className='italic'>
-                            Transfer langsung ke rekening yang tertera
-                        </span>
-                            </p>
-                            <p className="mt-2">
-                        Transfer langsung ke rekening di bawah ini:
+                        Silakan pilih salah satu metode pengiriman hadiah di bawah ini:
                     </p>
                 </div>
                 <div className=''>
                     <div className='flex flex-wrap'>
       {bank?.filter((row:any) => row?.bank?.category == "konvensional").length > 0 && (
-        <div className='w-full text-center text-white font-semibold text-lg mt-5'>
-          Konvensional
+        <div className='w-full text-center text-black font-semibold text-lg mt-5'>
+          Transfer Bank
         </div>
       )}
       {bank?.length > 0 && ( 
@@ -142,7 +135,7 @@ export default function Gift ({data}:any) {
                               <div className="flex">
                               <div className="w-3/4">
                               <p className="capitalize text-sm ">
-                                atas nama
+                                Atas nama
                               </p>
                               <div className=" break-words text-lg">
                                 <strong> {res.owner_name}</strong>
@@ -161,6 +154,11 @@ export default function Gift ({data}:any) {
                     )) 
       )} 
  
+      {bank?.filter((row:any) => row?.bank?.category == "digital").length > 0 && (
+        <div className='w-full text-center text-black font-semibold text-lg mt-5'>
+          Dompet Digital
+        </div>
+      )}
       {bank?.length > 0 && ( 
                     bank.filter((row:any) => row?.bank?.category == "digital").map((res:any , index: any) => ( 
                       <div
@@ -190,13 +188,13 @@ export default function Gift ({data}:any) {
                               <button onClick={() => showModal(res)}
 
                                 className="bg-blue-400 rounded-full py-1 px-4 text-sm mb-2">
-                                Show Qr Code
+                                Tampilkan Kode QR
                               </button>
                               {res?.owner_name ? (
                               <div className="flex">
                               <div className="w-3/4">
                               <p className="capitalize text-sm ">
-                                atas nama
+                                Atas nama
                               </p>
                               <div className=" break-words text-lg">
                                 <strong> {res.owner_name}</strong>
@@ -233,7 +231,8 @@ export default function Gift ({data}:any) {
                    
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
       )}
    </section>
     </Observer4>

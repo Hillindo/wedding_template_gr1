@@ -38,7 +38,7 @@ export default function BrideGift ({data}:any) {
             <>
             <div className="text-left flex gap-2 text-white font-quicksand text-lg font-semibold mx-5">
                 Alamat
-                <CopyButton text={`${brideGift?.address}`} color={"white"} hovercolor={"[#051E31]"} warn={"Alamat"} />
+                <CopyButton text={`${brideGift?.address}`} color={"white"} hovercolor={"[#051E31]"} warn={"Alamat Pengiriman"} />
             </div>
             <div className="text-left font-quicksand text-base mb-5 mx-5 text-white">    
             {brideGift?.address}			

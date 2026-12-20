@@ -55,18 +55,21 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
         const rightFather = right ? (right.father_male ? right.father_male : right.father_female) : "";
         const rightMother = right ? (right.mother_male ? right.mother_male : right.mother_female) : "";
 
+        const leftDescription = (left?.description_female || left?.description_male || "").trim();
+        const rightDescription = (right?.description_male || right?.description_female || "").trim();
+
         return (
         <>
             <div className=" h-fit bg-cover text-white bg-center py-8 px-5" id="couple"
                 style={{ backgroundImage:'url(/img/bg-14.png)' }}>
                 <div className="w-full h-full bg-[#FDFDFDAD] text-center font-quicksand py-8 px-5 ">
                     <Observer3>
-                        <h1 className=" text-4xl text-[#051E31] capitalize pb-12" style={{ fontFamily: `${data?.fontTitle ? data?.fontTitle?.font_title : "romantic"}` }}>
+                        <h1 className="font-amiri text-4xl text-[#051E31] capitalize pb-12">
                             Pengantin
                         </h1>
                     </Observer3>
                     {coupleCaption ? (
-                    <div className="text-center text-xl mb-5 text-black w-full" style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Redressed"}` }}>
+                    <div className="text-center text-xl mb-5 text-black w-full" style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Quicksand"}` }}>
                         <div className=" mx-5">
                             <Observer>
                                 <p>
@@ -91,16 +94,23 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
                         <div className="mb-5 w-full ">
                             <div className="flex items-center justify-center flex-col flex-nowrap w-full">
                                 {leftName ? (
-                                <h3 className=" text-black mb-1 text-center text-3xl font-bloverly">
+                                <h3 className="text-black mb-1 text-center text-3xl font-amiri">
                                     {leftName}
                                 </h3>
                                 ) : null}
-                                {(leftFather || leftMother) ? (
-                                <div className=" text-black font-redressed text-center text-lg">
-                                    {leftGender}{(leftFather || leftMother) ? " dari " : ""}
-                                    {leftFather ? `Bapak ${leftFather}` : ""}
-                                    {leftFather && leftMother ? <br /> : " "}
-                                    {leftMother ? `${leftFather ? "dan " : ""}Ibu ${leftMother}` : ""}
+                                {(leftDescription || leftFather || leftMother) ? (
+                                <div
+                                    className="text-black text-center text-lg"
+                                    style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Quicksand"}` }}
+                                >
+                                    {leftDescription ? leftDescription : (
+                                    <>
+                                        {leftGender}{(leftFather || leftMother) ? " dari " : ""}
+                                        {leftFather ? `Bapak ${leftFather}` : ""}
+                                        {leftFather && leftMother ? <br /> : " "}
+                                        {leftMother ? `${leftFather ? "dan " : ""}Ibu ${leftMother}` : ""}
+                                    </>
+                                    )}
                                 </div>
                                 ) : null}
                                 {(socmedLeft?.url || socmedLeft?.username) ? (
@@ -136,16 +146,23 @@ const [socmedLeft, setSocmedLeft] = useState<any>([]);
                         <div className="mb-5 w-full ">
                             <div className="flex items-center justify-center flex-col flex-nowrap w-full">
                                 {rightName ? (
-                                <h3 className=" mb-1 text-center text-3xl text-black font-bloverly">
+                                <h3 className="mb-1 text-center text-3xl text-black font-amiri">
                                     {rightName}
                                 </h3>
                                 ) : null}
-                                {(rightFather || rightMother) ? (
-                                <div className="text-center font-redressed text-black text-lg">
-                                    {rightGender}{(rightFather || rightMother) ? " dari " : ""}
-                                    {rightFather ? `Bapak ${rightFather}` : ""}
-                                    {rightFather && rightMother ? <br /> : " "}
-                                    {rightMother ? `${rightFather ? "dan " : ""}Ibu ${rightMother}` : ""}
+                                {(rightDescription || rightFather || rightMother) ? (
+                                <div
+                                    className="text-center text-black text-lg"
+                                    style={{ fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Quicksand"}` }}
+                                >
+                                    {rightDescription ? rightDescription : (
+                                    <>
+                                        {rightGender}{(rightFather || rightMother) ? " dari " : ""}
+                                        {rightFather ? `Bapak ${rightFather}` : ""}
+                                        {rightFather && rightMother ? <br /> : " "}
+                                        {rightMother ? `${rightFather ? "dan " : ""}Ibu ${rightMother}` : ""}
+                                    </>
+                                    )}
                                 </div>
                                 ) : null}
                                 {(socmedRight?.url || socmedRight?.username) ? (

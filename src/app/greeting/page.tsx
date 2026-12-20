@@ -73,7 +73,7 @@ export default function Greeting({data}:any) {
         return;
     }
     if (!presence) {
-        showFormError("Tolong Isi Daftar Kehadiran");
+        showFormError("Tolong Pilih Konfirmasi Kehadiran");
         return;
     }
 
@@ -110,31 +110,38 @@ export default function Greeting({data}:any) {
     }
     };
 
+    const contentFont = {
+        fontFamily: `${data?.fontContent ? data?.fontContent?.font_content : "Quicksand"}`,
+    };
+
     return (
             <section className='px-5 sm:mx-12 lg:px-5' id='greeting'>
                 <Observer>
         <section
             className="bg-[#051E31] z-50 w-full rounded-3xl shadow-slate-200 shadow-md relative mt-12 text-white">
             <div className="w-full flex flex-wrap mx-auto py-12">
-                <div className="text-center mb-5 w-full font-youkiss text-4xl">RSVP
+                <div className="text-center mb-5 w-full px-4 font-amiri text-4xl">RSVP
                 </div>
 
-                <div className="text-center  font-saignh text-md mb-5 mx-6">Please kindly help us prepare everything
-                    better by confirming your attendance to our wedding event with the following RSVP form:
+                <div
+                    className="text-center text-sm mb-5 mx-6"
+                    style={contentFont}
+                >
+                    Please kindly help us prepare everything better by confirming your attendance to our wedding event with the following RSVP form:
                 </div>
                 <div className="mb-5 w-full">
                     <div className="p-5">
 
                         <div className=" pb-3">
-                            <div className=" font-saignh text-sm mb-2">Name*</div>
+                            <div className="text-sm mb-2" style={contentFont}>Nama*</div>
                             <textarea
                                 className="w-full rounded-xl border border-white py-1 px-4 text-xs font-romantic text-black"
                                 value={nameGuest} onChange={(e)=> setNameGuest(e.target.value)}>
                             </textarea>
                     </div>
                         <div className=" pb-3">
-                            <div className=" font-saignh text-sm mb-2">Attendance Confirmation*</div>
-                            <div className="Frame40 justify-start items-start gap-[22px] inline-flex  font-saignh">
+                            <div className="text-sm mb-2" style={contentFont}>Konfirmasi Kehadiran*</div>
+                            <div className="Frame40 justify-start items-start gap-[22px] inline-flex" style={contentFont}>
                                 <div className="Frame38 justify-start items-center gap-2 flex ">
                                     <label className="CheckboxBase w-5 h-5 relative">
                                         <input value="1" checked={presence=="1" } onChange={(e)=>
@@ -160,13 +167,13 @@ export default function Greeting({data}:any) {
                                         />
                                     </label>
                                     <div className="Tidak  text-[14px] font-normal leading-normal">
-                                        Tidak
+                                        Tidak Hadir
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div className=" pb-3">
-                            <div className=" font-saignh text-sm mb-2">Give prayers and greetings to the bride and groom
+                            <div className="text-sm mb-2" style={contentFont}>Ucapan & Doa untuk Mempelai*
                             </div>
                             <textarea className="w-full rounded-xl border border-white p-5 text-xs font-romantic text-black"
                                 value={greetingWord} onChange={(e)=> setGreetingWord(e.target.value)}>
@@ -180,7 +187,7 @@ export default function Greeting({data}:any) {
                             disabled={loading}>
                             <div className={`Text text-white text-sm font-normal leading-normal ${loading
                                 && "cursor-not-allowed" }`}>
-                                {loading ? "Mengirim..." : "Submit"}
+                                {loading ? "Mengirim..." : "Kirim"}
                             </div>
                         </button>
                     </div>
@@ -205,10 +212,10 @@ export default function Greeting({data}:any) {
                 ) : (
                 <div className=" gap-2 w-full h-fit px-3 p-5 shadow-slate-200 shadow-md mb-5 rounded-xl">
                     <div className="text-white font-romantic text-base">
-                        Ayo Kirim Pesan Sekarang, Kamu Akan Jadi Yang Pertama
+                        Belum ada ucapan. Jadilah yang pertama mengirimkan doa dan ucapan.
                     </div>
                     <div className="text-white font-romantic text-base font-semibold">
-                        Nama Kamu
+                        Nama Tamu
                     </div>
                     <div className="text-white text-base font-romantic">
                         Kehadiran

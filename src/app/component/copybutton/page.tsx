@@ -14,18 +14,21 @@ const CopyButton = ({ text, warn, color, hovercolor }: any) => {
   const handleCopy = () => {
     // navigator.clipboard.writeText(text);
     copyToClipboard(text)
-    setIsCopied(true);
-    message.success(`${warn} copied to clipboard!`);
+    // setIsCopied(true);
+    message.success(`${warn} Copied to clipboard!`);
   };
 
   return (
     <div>
       <button
+        type="button"
+        aria-label={`Salin ${warn}`}
+        title={`Salin ${warn}`}
         onClick={handleCopy}
         className={`bg-${color} hover:bg-${hovercolor} text-${hovercolor} hover:text-${color} active:bg-green-400 font-normal py-1 px-1 md:py-2 md:px-4 rounded fa fa-copy`}
       >
       </button>
-      {isCopied && <p className="text-green-500">Copied to clipboard!</p>}
+      {/* {isCopied && <p className="text-green-500">Copied to clipboard!</p>} */}
     </div>
   );
 };

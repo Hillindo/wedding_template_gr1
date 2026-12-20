@@ -165,6 +165,7 @@ export default function ParallaxInvitation({
   const butterfliesRef = useRef<HTMLDivElement | null>(null);
   const motesRef = useRef<HTMLDivElement | null>(null);
   const sceneHazeRef = useRef<HTMLDivElement | null>(null);
+  const glassRef = useRef<HTMLDivElement | null>(null);
   const forestExitRef = useRef<HTMLDivElement | null>(null);
   const openGateRef = useRef<HTMLDivElement | null>(null);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -187,11 +188,12 @@ export default function ParallaxInvitation({
     const butterflies = butterfliesRef.current as HTMLDivElement;
     const forestExit = forestExitRef.current as HTMLDivElement;
     const sceneHaze = sceneHazeRef.current as HTMLDivElement;
+    const glass = glassRef.current as HTMLDivElement;
     const openGate = openGateRef.current as HTMLDivElement;
     const openBtn = openBtnRef.current as HTMLButtonElement;
     const motesHost = motesRef.current as HTMLDivElement;
 
-    if (!root || !stage || !world || !hero || !butterflies || !forestExit || !sceneHaze || !openGate || !openBtn || !motesHost) {
+    if (!root || !stage || !world || !hero || !butterflies || !forestExit || !sceneHaze || !glass || !openGate || !openBtn || !motesHost) {
       return;
     }
 
@@ -288,6 +290,13 @@ export default function ParallaxInvitation({
       stage.style.width = `${478 * u}px`;
       stage.style.height = `${850 * u}px`;
       stage.style.setProperty("--u", `${u}px`);
+      // Card kaca memakai margin seperti card section Pengantin
+      // (px-5 = 20px kiri-kanan, py-8 = 32px atas-bawah) dihitung dari
+      // area yang terlihat, bukan dari panggung yang terpotong overscan.
+      const glassInsetX = Math.max(0, (478 * u - vw) / 2) + 20;
+      const glassInsetY = Math.max(0, (850 * u - vh) / 2) + 32;
+      stage.style.setProperty("--glass-inset-x", `${glassInsetX}px`);
+      stage.style.setProperty("--glass-inset-y", `${glassInsetY}px`);
       setLayerOrigins();
       computeHeroOffsets();
       lastRenderSig = "";
@@ -593,6 +602,10 @@ export default function ParallaxInvitation({
       // Kabut di depan adegan menipis saat kamera maju
       setOpacity(sceneHaze, (0.66 * Math.pow(1 - p, 1.35)).toFixed(3));
 
+      // Lapisan kaca penuh satu halaman: muncul saat kamera masuk ke hero,
+      // berada di belakang bunga (z-index world) agar bunga tetap tajam.
+      setOpacity(glass, smoothstep(0.38, 0.92, p).toFixed(3));
+
       // Hutan: parallax murni
       const eF = easeInOutSine(clamp(p));
       for (const tr of forestTrees) {
@@ -802,6 +815,10 @@ export default function ParallaxInvitation({
               draggable={false}
             />
 
+            {/* Kaca putih transparan penuh satu halaman. Berada di atas foto
+                latar tetapi di bawah semua bunga (z-index layer bunga > 6). */}
+            <div className="scene-glass" ref={glassRef} aria-hidden="true"></div>
+
             {/* Kanopi samar yang tetap tinggal di puncak adegan */}
             {/* <div className="layer tree-ethereal" data-layer="ethereal" data-depth="5">
               <img className="ethereal-tree ethereal-tree--1" src="/parallax/Tree1.png" alt="" />
@@ -859,24 +876,26 @@ export default function ParallaxInvitation({
             aria-label={`The Wedding of ${leftName}${leftName && rightName ? " & " : ""}${rightName}`}
             style={{ "--name-scale": nameScale } as React.CSSProperties}
           >
-            <span className="hero__line hero__line--intro" data-word="intro" data-delay="0" aria-hidden="true">
-              <Letters text="The Wedding of" />
+            <span className="hero__box">
+              <span className="hero__line hero__line--intro" data-word="intro" data-delay="0" aria-hidden="true">
+                <Letters text="The Wedding of" />
+              </span>
+              {leftName ? (
+                <span className="hero__line hero__line--name hero__line--rahma" data-word="left" data-delay="620" aria-hidden="true">
+                  <Letters text={leftName} />
+                </span>
+              ) : null}
+              {leftName && rightName ? (
+                <span className="hero__line hero__line--amp" data-word="amp" data-delay="670" aria-hidden="true">
+                  <Letters text="&" />
+                </span>
+              ) : null}
+              {rightName ? (
+                <span className="hero__line hero__line--name hero__line--dika" data-word="right" data-delay="710" aria-hidden="true">
+                  <Letters text={rightName} />
+                </span>
+              ) : null}
             </span>
-            {leftName ? (
-              <span className="hero__line hero__line--name hero__line--rahma" data-word="left" data-delay="620" aria-hidden="true">
-                <Letters text={leftName} />
-              </span>
-            ) : null}
-            {leftName && rightName ? (
-              <span className="hero__line hero__line--amp" data-word="amp" data-delay="670" aria-hidden="true">
-                <Letters text="&" />
-              </span>
-            ) : null}
-            {rightName ? (
-              <span className="hero__line hero__line--name hero__line--dika" data-word="right" data-delay="710" aria-hidden="true">
-                <Letters text={rightName} />
-              </span>
-            ) : null}
           </h1>
 
           {/* Kupu-kupu CSS dengan kepakan sayap + gerak melayang */}
