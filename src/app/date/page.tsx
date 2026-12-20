@@ -5,6 +5,80 @@ import Observer2 from "next@js/app/component/observer/observer-moveLeft";
 import Observer3 from "next@js/app/component/observer/observer-moveRight";
 import Observer4 from "next@js/app/component/observer/observer-zoomIn";
 
+const cleanMapValue = (value: any): string =>
+  typeof value === "string" ? value.trim() : "";
+
+const isGoogleMapsUrl = (url: string): boolean => {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return host === "google.com" || host.endsWith(".google.com") || host === "goo.gl" || host === "maps.app.goo.gl";
+  } catch {
+    return false;
+  }
+};
+
+const isGoogleMapsEmbedUrl = (url: string): boolean => {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    const isGoogleHost = host === "google.com" || host.endsWith(".google.com");
+    return isGoogleHost && (parsed.pathname.startsWith("/maps/embed") || parsed.searchParams.get("output") === "embed");
+  } catch {
+    return false;
+  }
+};
+
+// Ambil koordinat dari URL Google Maps biasa (hasil share/place), mis.
+// ...!3d-7.1897218!4d106.6346336... atau .../@-7.1897218,106.6346336,17z
+const extractMapCoordinates = (value: string): string => {
+  const text = cleanMapValue(value);
+  if (!text) return "";
+
+  const patterns = [
+    /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/,
+    /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/,
+  ];
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match) return `${match[1]},${match[2]}`;
+  }
+
+  try {
+    const parsed = new URL(text);
+    for (const key of ["q", "ll", "query", "center", "destination", "daddr", "sll"]) {
+      const param = parsed.searchParams.get(key);
+      const match = param?.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+      if (match) return `${match[1]},${match[2]}`;
+    }
+  } catch {
+    /* abaikan URL tidak valid */
+  }
+
+  return "";
+};
+
+// URL pada field "Map URL Embed" bisa saja berisi link Google Maps biasa
+// (maps.app.goo.gl / google.com/maps/place) yang menolak iframe. Jika begitu,
+// bentuk URL embed dari koordinat atau alamat event.
+const resolveMapEmbedUrl = (eventData: any): string => {
+  const rawUrl = cleanMapValue(eventData?.url);
+  const rawLink = cleanMapValue(eventData?.description);
+
+  if (rawUrl && !isGoogleMapsUrl(rawUrl)) return rawUrl;
+  if (rawUrl && isGoogleMapsEmbedUrl(rawUrl)) return rawUrl;
+
+  const coordinates =
+    extractMapCoordinates(rawUrl) ||
+    extractMapCoordinates(rawLink);
+  const query =
+    coordinates ||
+    cleanMapValue(eventData?.address) ||
+    cleanMapValue(eventData?.location);
+
+  if (!query) return "";
+  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+};
+
 export default function CountdownDate({data}:any) {
     const [event, setEvent] = useState<any>([]);
     const [url, seturl] = useState<any>([]);
@@ -63,8 +137,10 @@ export default function CountdownDate({data}:any) {
     }, [data]); 
 
   const eventData = event?.[0];
-  const mapUrl = eventData?.url;
-  const mapLink = eventData?.description != null ? eventData?.description : eventData?.url;
+  const mapUrl = resolveMapEmbedUrl(eventData);
+  const mapLink =
+    cleanMapValue(eventData?.description) ||
+    cleanMapValue(eventData?.url);
 
   if (!eventData) return null;
 
@@ -86,13 +162,20 @@ export default function CountdownDate({data}:any) {
                 {mapUrl ? (
                 <div className='w-full flex justify-center'>
                     <div className='p-3 flex justify-center bg-white rounded-3xl w-[250px] sm:w-[350px] md:w-[400px] lg:w-[300px] h-[250px] sm:h-[350px] md:h-[400px] lg:h-[300px]'>
-                    <iframe src={`${mapUrl}`} loading="lazy" className="rounded-3xl w-full h-full"></iframe>
+                    <iframe
+                        src={mapUrl}
+                        title="Peta Lokasi Acara"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                        className="rounded-3xl w-full h-full"
+                    ></iframe>
                     </div>
                 </div>
                 ) : null}
                 {mapLink ? (
                 <div className="w-full flex justify-center">
-                <a target='blank' href={`${mapLink}`} className='px-4 py-1 rounded-2xl bg-blue-500 hover:bg-blue-800 text-white my-3'>
+                <a target='_blank' rel="noopener noreferrer" href={mapLink} className='px-4 py-1 rounded-2xl bg-blue-500 hover:bg-blue-800 text-white my-3'>
                         <button>
                             Klik Map Disini
                         </button>
